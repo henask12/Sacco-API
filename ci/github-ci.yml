@@ -1,0 +1,107 @@
+# Continuous integration (no Docker: services are installed natively on the runner).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TURBO_TELEMETRY_DISABLED: "1"
+  NEXT_TELEMETRY_DISABLED: "1"
+  STORYBOOK_DISABLE_TELEMETRY: "1"
+
+jobs:
+  database:
+    name: Database security (RLS) — PostgreSQL ${{ matrix.pg }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        pg: ["18", "19"]   # 18 is pinned for all environments; 19 is tested ahead of the Phase 10 decision
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install and start PostgreSQL ${{ matrix.pg }} (PGDG packages)
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y postgresql-${{ matrix.pg }}
+          sudo pg_ctlcluster ${{ matrix.pg }} main start
+          sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'postgres';"
+      - name: Set up roles, databases and run the RLS isolation test
+        env:
+          PGHOST: localhost
+          PGUSER: postgres
+          PGPASSWORD: postgres
+          SACCO_OWNER_PASSWORD: ci-owner-password
+          SACCO_APP_PASSWORD: ci-app-password
+          SACCO_SYSTEM_PASSWORD: ci-system-password
+        run: scripts/setup-db.sh
+
+  web:
+    name: Frontend (lint, types, tests, builds, e2e)
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: web/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - name: API clients are up to date with the committed OpenAPI specs
+        run: |
+          pnpm generate:api
+          git diff --exit-code -- packages/api-client/src/generated
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm --filter @sacco/ui build-storybook
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm e2e
+
+  backend:
+    name: Backend (.NET)
+    runs-on: ubuntu-24.04
+    # Enabled automatically once the .NET solution exists (Phase 0, backend part).
+    if: ${{ hashFiles('Sacco.slnx', 'Sacco.sln') != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Install and start PostgreSQL 18 (PGDG packages)
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y postgresql-18
+          sudo pg_ctlcluster 18 main start
+          sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'postgres';"
+      - name: Database setup
+        env:
+          PGHOST: localhost
+          PGUSER: postgres
+          PGPASSWORD: postgres
+          SACCO_OWNER_PASSWORD: ci-owner-password
+          SACCO_APP_PASSWORD: ci-app-password
+          SACCO_SYSTEM_PASSWORD: ci-system-password
+        run: scripts/setup-db.sh
+      - run: dotnet restore
+      - run: dotnet build --no-restore -warnaserror
+      - run: dotnet test --no-build

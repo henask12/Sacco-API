@@ -1,0 +1,5390 @@
+{
+ "description": "Ethiopian <-> Gregorian conversion cases shared by the TypeScript (packages/lib) and C# implementations. Generated from the Dershowitz-Reingold algorithm and checked against real-world anchors (notes).",
+ "leapYearRule": "Ethiopian year Y is a leap year (Pagume has 6 days) when Y % 4 == 3",
+ "cases": [
+  {
+   "gregorian": "1990-01-01",
+   "ethiopian": {
+    "year": 1982,
+    "month": 4,
+    "day": 23
+   }
+  },
+  {
+   "gregorian": "1990-02-07",
+   "ethiopian": {
+    "year": 1982,
+    "month": 5,
+    "day": 30
+   }
+  },
+  {
+   "gregorian": "1990-03-16",
+   "ethiopian": {
+    "year": 1982,
+    "month": 7,
+    "day": 7
+   }
+  },
+  {
+   "gregorian": "1990-04-22",
+   "ethiopian": {
+    "year": 1982,
+    "month": 8,
+    "day": 14
+   }
+  },
+  {
+   "gregorian": "1990-05-29",
+   "ethiopian": {
+    "year": 1982,
+    "month": 9,
+    "day": 21
+   }
+  },
+  {
+   "gregorian": "1990-07-05",
+   "ethiopian": {
+    "year": 1982,
+    "month": 10,
+    "day": 28
+   }
+  },
+  {
+   "gregorian": "1990-08-11",
+   "ethiopian": {
+    "year": 1982,
+    "month": 12,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "1990-09-11",
+   "ethiopian": {
+    "year": 1983,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "1990-09-17",
+   "ethiopian": {
+    "year": 1983,
+    "month": 1,
+    "day": 7
+   }
+  },
+  {
+   "gregorian": "1990-10-24",
+   "ethiopian": {
+    "year": 1983,
+    "month": 2,
+    "day": 14
+   }
+  },
+  {
+   "gregorian": "1990-11-30",
+   "ethiopian": {
+    "year": 1983,
+    "month": 3,
+    "day": 21
+   }
+  },
+  {
+   "gregorian": "1991-01-06",
+   "ethiopian": {
+    "year": 1983,
+    "month": 4,
+    "day": 28
+   }
+  },
+  {
+   "gregorian": "1991-02-12",
+   "ethiopian": {
+    "year": 1983,
+    "month": 6,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "1991-03-21",
+   "ethiopian": {
+    "year": 1983,
+    "month": 7,
+    "day": 12
+   }
+  },
+  {
+   "gregorian": "1991-04-27",
+   "ethiopian": {
+    "year": 1983,
+    "month": 8,
+    "day": 19
+   }
+  },
+  {
+   "gregorian": "1991-06-03",
+   "ethiopian": {
+    "year": 1983,
+    "month": 9,
+    "day": 26
+   }
+  },
+  {
+   "gregorian": "1991-07-10",
+   "ethiopian": {
+    "year": 1983,
+    "month": 11,
+    "day": 3
+   }
+  },
+  {
+   "gregorian": "1991-08-16",
+   "ethiopian": {
+    "year": 1983,
+    "month": 12,
+    "day": 10
+   }
+  },
+  {
+   "gregorian": "1991-09-11",
+   "ethiopian": {
+    "year": 1983,
+    "month": 13,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "1991-09-12",
+   "ethiopian": {
+    "year": 1984,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "1991-09-22",
+   "ethiopian": {
+    "year": 1984,
+    "month": 1,
+    "day": 11
+   }
+  },
+  {
+   "gregorian": "1991-10-29",
+   "ethiopian": {
+    "year": 1984,
+    "month": 2,
+    "day": 18
+   }
+  },
+  {
+   "gregorian": "1991-12-05",
+   "ethiopian": {
+    "year": 1984,
+    "month": 3,
+    "day": 25
+   }
+  },
+  {
+   "gregorian": "1992-01-11",
+   "ethiopian": {
+    "year": 1984,
+    "month": 5,
+    "day": 2
+   }
+  },
+  {
+   "gregorian": "1992-02-17",
+   "ethiopian": {
+    "year": 1984,
+    "month": 6,
+    "day": 9
+   }
+  },
+  {
+   "gregorian": "1992-03-25",
+   "ethiopian": {
+    "year": 1984,
+    "month": 7,
+    "day": 16
+   }
+  },
+  {
+   "gregorian": "1992-05-01",
+   "ethiopian": {
+    "year": 1984,
+    "month": 8,
+    "day": 23
+   }
+  },
+  {
+   "gregorian": "1992-06-07",
+   "ethiopian": {
+    "year": 1984,
+    "month": 9,
+    "day": 30
+   }
+  },
+  {
+   "gregorian": "1992-07-14",
+   "ethiopian": {
+    "year": 1984,
+    "month": 11,
+    "day": 7
+   }
+  },
+  {
+   "gregorian": "1992-08-20",
+   "ethiopian": {
+    "year": 1984,
+    "month": 12,
+    "day": 14
+   }
+  },
+  {
+   "gregorian": "1992-09-10",
+   "ethiopian": {
+    "year": 1984,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "1992-09-11",
+   "ethiopian": {
+    "year": 1985,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "1992-09-26",
+   "ethiopian": {
+    "year": 1985,
+    "month": 1,
+    "day": 16
+   }
+  },
+  {
+   "gregorian": "1992-11-02",
+   "ethiopian": {
+    "year": 1985,
+    "month": 2,
+    "day": 23
+   }
+  },
+  {
+   "gregorian": "1992-12-09",
+   "ethiopian": {
+    "year": 1985,
+    "month": 3,
+    "day": 30
+   }
+  },
+  {
+   "gregorian": "1993-01-15",
+   "ethiopian": {
+    "year": 1985,
+    "month": 5,
+    "day": 7
+   }
+  },
+  {
+   "gregorian": "1993-02-21",
+   "ethiopian": {
+    "year": 1985,
+    "month": 6,
+    "day": 14
+   }
+  },
+  {
+   "gregorian": "1993-03-30",
+   "ethiopian": {
+    "year": 1985,
+    "month": 7,
+    "day": 21
+   }
+  },
+  {
+   "gregorian": "1993-05-06",
+   "ethiopian": {
+    "year": 1985,
+    "month": 8,
+    "day": 28
+   }
+  },
+  {
+   "gregorian": "1993-06-12",
+   "ethiopian": {
+    "year": 1985,
+    "month": 10,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "1993-07-19",
+   "ethiopian": {
+    "year": 1985,
+    "month": 11,
+    "day": 12
+   }
+  },
+  {
+   "gregorian": "1993-08-25",
+   "ethiopian": {
+    "year": 1985,
+    "month": 12,
+    "day": 19
+   }
+  },
+  {
+   "gregorian": "1993-09-10",
+   "ethiopian": {
+    "year": 1985,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "1993-09-11",
+   "ethiopian": {
+    "year": 1986,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "1993-10-01",
+   "ethiopian": {
+    "year": 1986,
+    "month": 1,
+    "day": 21
+   }
+  },
+  {
+   "gregorian": "1993-11-07",
+   "ethiopian": {
+    "year": 1986,
+    "month": 2,
+    "day": 28
+   }
+  },
+  {
+   "gregorian": "1993-12-14",
+   "ethiopian": {
+    "year": 1986,
+    "month": 4,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "1994-01-20",
+   "ethiopian": {
+    "year": 1986,
+    "month": 5,
+    "day": 12
+   }
+  },
+  {
+   "gregorian": "1994-02-26",
+   "ethiopian": {
+    "year": 1986,
+    "month": 6,
+    "day": 19
+   }
+  },
+  {
+   "gregorian": "1994-04-04",
+   "ethiopian": {
+    "year": 1986,
+    "month": 7,
+    "day": 26
+   }
+  },
+  {
+   "gregorian": "1994-05-11",
+   "ethiopian": {
+    "year": 1986,
+    "month": 9,
+    "day": 3
+   }
+  },
+  {
+   "gregorian": "1994-06-17",
+   "ethiopian": {
+    "year": 1986,
+    "month": 10,
+    "day": 10
+   }
+  },
+  {
+   "gregorian": "1994-07-24",
+   "ethiopian": {
+    "year": 1986,
+    "month": 11,
+    "day": 17
+   }
+  },
+  {
+   "gregorian": "1994-08-30",
+   "ethiopian": {
+    "year": 1986,
+    "month": 12,
+    "day": 24
+   }
+  },
+  {
+   "gregorian": "1994-09-10",
+   "ethiopian": {
+    "year": 1986,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "1994-09-11",
+   "ethiopian": {
+    "year": 1987,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "1994-10-06",
+   "ethiopian": {
+    "year": 1987,
+    "month": 1,
+    "day": 26
+   }
+  },
+  {
+   "gregorian": "1994-11-12",
+   "ethiopian": {
+    "year": 1987,
+    "month": 3,
+    "day": 3
+   }
+  },
+  {
+   "gregorian": "1994-12-19",
+   "ethiopian": {
+    "year": 1987,
+    "month": 4,
+    "day": 10
+   }
+  },
+  {
+   "gregorian": "1995-01-25",
+   "ethiopian": {
+    "year": 1987,
+    "month": 5,
+    "day": 17
+   }
+  },
+  {
+   "gregorian": "1995-03-03",
+   "ethiopian": {
+    "year": 1987,
+    "month": 6,
+    "day": 24
+   }
+  },
+  {
+   "gregorian": "1995-04-09",
+   "ethiopian": {
+    "year": 1987,
+    "month": 8,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "1995-05-16",
+   "ethiopian": {
+    "year": 1987,
+    "month": 9,
+    "day": 8
+   }
+  },
+  {
+   "gregorian": "1995-06-22",
+   "ethiopian": {
+    "year": 1987,
+    "month": 10,
+    "day": 15
+   }
+  },
+  {
+   "gregorian": "1995-07-29",
+   "ethiopian": {
+    "year": 1987,
+    "month": 11,
+    "day": 22
+   }
+  },
+  {
+   "gregorian": "1995-09-04",
+   "ethiopian": {
+    "year": 1987,
+    "month": 12,
+    "day": 29
+   }
+  },
+  {
+   "gregorian": "1995-09-11",
+   "ethiopian": {
+    "year": 1987,
+    "month": 13,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "1995-09-12",
+   "ethiopian": {
+    "year": 1988,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "1995-10-11",
+   "ethiopian": {
+    "year": 1988,
+    "month": 1,
+    "day": 30
+   }
+  },
+  {
+   "gregorian": "1995-11-17",
+   "ethiopian": {
+    "year": 1988,
+    "month": 3,
+    "day": 7
+   }
+  },
+  {
+   "gregorian": "1995-12-24",
+   "ethiopian": {
+    "year": 1988,
+    "month": 4,
+    "day": 14
+   }
+  },
+  {
+   "gregorian": "1996-01-30",
+   "ethiopian": {
+    "year": 1988,
+    "month": 5,
+    "day": 21
+   }
+  },
+  {
+   "gregorian": "1996-02-29",
+   "ethiopian": {
+    "year": 1988,
+    "month": 6,
+    "day": 21
+   }
+  },
+  {
+   "gregorian": "1996-03-07",
+   "ethiopian": {
+    "year": 1988,
+    "month": 6,
+    "day": 28
+   }
+  },
+  {
+   "gregorian": "1996-04-13",
+   "ethiopian": {
+    "year": 1988,
+    "month": 8,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "1996-05-20",
+   "ethiopian": {
+    "year": 1988,
+    "month": 9,
+    "day": 12
+   }
+  },
+  {
+   "gregorian": "1996-06-26",
+   "ethiopian": {
+    "year": 1988,
+    "month": 10,
+    "day": 19
+   }
+  },
+  {
+   "gregorian": "1996-08-02",
+   "ethiopian": {
+    "year": 1988,
+    "month": 11,
+    "day": 26
+   }
+  },
+  {
+   "gregorian": "1996-09-08",
+   "ethiopian": {
+    "year": 1988,
+    "month": 13,
+    "day": 3
+   }
+  },
+  {
+   "gregorian": "1996-09-10",
+   "ethiopian": {
+    "year": 1988,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "1996-09-11",
+   "ethiopian": {
+    "year": 1989,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "1996-10-15",
+   "ethiopian": {
+    "year": 1989,
+    "month": 2,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "1996-11-21",
+   "ethiopian": {
+    "year": 1989,
+    "month": 3,
+    "day": 12
+   }
+  },
+  {
+   "gregorian": "1996-12-28",
+   "ethiopian": {
+    "year": 1989,
+    "month": 4,
+    "day": 19
+   }
+  },
+  {
+   "gregorian": "1997-02-03",
+   "ethiopian": {
+    "year": 1989,
+    "month": 5,
+    "day": 26
+   }
+  },
+  {
+   "gregorian": "1997-03-12",
+   "ethiopian": {
+    "year": 1989,
+    "month": 7,
+    "day": 3
+   }
+  },
+  {
+   "gregorian": "1997-04-18",
+   "ethiopian": {
+    "year": 1989,
+    "month": 8,
+    "day": 10
+   }
+  },
+  {
+   "gregorian": "1997-05-25",
+   "ethiopian": {
+    "year": 1989,
+    "month": 9,
+    "day": 17
+   }
+  },
+  {
+   "gregorian": "1997-07-01",
+   "ethiopian": {
+    "year": 1989,
+    "month": 10,
+    "day": 24
+   }
+  },
+  {
+   "gregorian": "1997-08-07",
+   "ethiopian": {
+    "year": 1989,
+    "month": 12,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "1997-09-10",
+   "ethiopian": {
+    "year": 1989,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "1997-09-11",
+   "ethiopian": {
+    "year": 1990,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "1997-09-13",
+   "ethiopian": {
+    "year": 1990,
+    "month": 1,
+    "day": 3
+   }
+  },
+  {
+   "gregorian": "1997-10-20",
+   "ethiopian": {
+    "year": 1990,
+    "month": 2,
+    "day": 10
+   }
+  },
+  {
+   "gregorian": "1997-11-26",
+   "ethiopian": {
+    "year": 1990,
+    "month": 3,
+    "day": 17
+   }
+  },
+  {
+   "gregorian": "1998-01-02",
+   "ethiopian": {
+    "year": 1990,
+    "month": 4,
+    "day": 24
+   }
+  },
+  {
+   "gregorian": "1998-02-08",
+   "ethiopian": {
+    "year": 1990,
+    "month": 6,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "1998-03-17",
+   "ethiopian": {
+    "year": 1990,
+    "month": 7,
+    "day": 8
+   }
+  },
+  {
+   "gregorian": "1998-04-23",
+   "ethiopian": {
+    "year": 1990,
+    "month": 8,
+    "day": 15
+   }
+  },
+  {
+   "gregorian": "1998-05-30",
+   "ethiopian": {
+    "year": 1990,
+    "month": 9,
+    "day": 22
+   }
+  },
+  {
+   "gregorian": "1998-07-06",
+   "ethiopian": {
+    "year": 1990,
+    "month": 10,
+    "day": 29
+   }
+  },
+  {
+   "gregorian": "1998-08-12",
+   "ethiopian": {
+    "year": 1990,
+    "month": 12,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "1998-09-10",
+   "ethiopian": {
+    "year": 1990,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "1998-09-11",
+   "ethiopian": {
+    "year": 1991,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "1998-09-18",
+   "ethiopian": {
+    "year": 1991,
+    "month": 1,
+    "day": 8
+   }
+  },
+  {
+   "gregorian": "1998-10-25",
+   "ethiopian": {
+    "year": 1991,
+    "month": 2,
+    "day": 15
+   }
+  },
+  {
+   "gregorian": "1998-12-01",
+   "ethiopian": {
+    "year": 1991,
+    "month": 3,
+    "day": 22
+   }
+  },
+  {
+   "gregorian": "1999-01-07",
+   "ethiopian": {
+    "year": 1991,
+    "month": 4,
+    "day": 29
+   }
+  },
+  {
+   "gregorian": "1999-02-13",
+   "ethiopian": {
+    "year": 1991,
+    "month": 6,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "1999-03-22",
+   "ethiopian": {
+    "year": 1991,
+    "month": 7,
+    "day": 13
+   }
+  },
+  {
+   "gregorian": "1999-04-28",
+   "ethiopian": {
+    "year": 1991,
+    "month": 8,
+    "day": 20
+   }
+  },
+  {
+   "gregorian": "1999-06-04",
+   "ethiopian": {
+    "year": 1991,
+    "month": 9,
+    "day": 27
+   }
+  },
+  {
+   "gregorian": "1999-07-11",
+   "ethiopian": {
+    "year": 1991,
+    "month": 11,
+    "day": 4
+   }
+  },
+  {
+   "gregorian": "1999-08-17",
+   "ethiopian": {
+    "year": 1991,
+    "month": 12,
+    "day": 11
+   }
+  },
+  {
+   "gregorian": "1999-09-11",
+   "ethiopian": {
+    "year": 1991,
+    "month": 13,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "1999-09-12",
+   "ethiopian": {
+    "year": 1992,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "1999-09-23",
+   "ethiopian": {
+    "year": 1992,
+    "month": 1,
+    "day": 12
+   }
+  },
+  {
+   "gregorian": "1999-10-30",
+   "ethiopian": {
+    "year": 1992,
+    "month": 2,
+    "day": 19
+   }
+  },
+  {
+   "gregorian": "1999-12-06",
+   "ethiopian": {
+    "year": 1992,
+    "month": 3,
+    "day": 26
+   }
+  },
+  {
+   "gregorian": "2000-01-01",
+   "ethiopian": {
+    "year": 1992,
+    "month": 4,
+    "day": 22
+   }
+  },
+  {
+   "gregorian": "2000-01-12",
+   "ethiopian": {
+    "year": 1992,
+    "month": 5,
+    "day": 3
+   }
+  },
+  {
+   "gregorian": "2000-02-18",
+   "ethiopian": {
+    "year": 1992,
+    "month": 6,
+    "day": 10
+   }
+  },
+  {
+   "gregorian": "2000-02-29",
+   "ethiopian": {
+    "year": 1992,
+    "month": 6,
+    "day": 21
+   }
+  },
+  {
+   "gregorian": "2000-03-26",
+   "ethiopian": {
+    "year": 1992,
+    "month": 7,
+    "day": 17
+   }
+  },
+  {
+   "gregorian": "2000-05-02",
+   "ethiopian": {
+    "year": 1992,
+    "month": 8,
+    "day": 24
+   }
+  },
+  {
+   "gregorian": "2000-06-08",
+   "ethiopian": {
+    "year": 1992,
+    "month": 10,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2000-07-15",
+   "ethiopian": {
+    "year": 1992,
+    "month": 11,
+    "day": 8
+   }
+  },
+  {
+   "gregorian": "2000-08-21",
+   "ethiopian": {
+    "year": 1992,
+    "month": 12,
+    "day": 15
+   }
+  },
+  {
+   "gregorian": "2000-09-10",
+   "ethiopian": {
+    "year": 1992,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2000-09-11",
+   "ethiopian": {
+    "year": 1993,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2000-09-27",
+   "ethiopian": {
+    "year": 1993,
+    "month": 1,
+    "day": 17
+   }
+  },
+  {
+   "gregorian": "2000-11-03",
+   "ethiopian": {
+    "year": 1993,
+    "month": 2,
+    "day": 24
+   }
+  },
+  {
+   "gregorian": "2000-12-10",
+   "ethiopian": {
+    "year": 1993,
+    "month": 4,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2001-01-16",
+   "ethiopian": {
+    "year": 1993,
+    "month": 5,
+    "day": 8
+   }
+  },
+  {
+   "gregorian": "2001-02-22",
+   "ethiopian": {
+    "year": 1993,
+    "month": 6,
+    "day": 15
+   }
+  },
+  {
+   "gregorian": "2001-03-31",
+   "ethiopian": {
+    "year": 1993,
+    "month": 7,
+    "day": 22
+   }
+  },
+  {
+   "gregorian": "2001-05-07",
+   "ethiopian": {
+    "year": 1993,
+    "month": 8,
+    "day": 29
+   }
+  },
+  {
+   "gregorian": "2001-06-13",
+   "ethiopian": {
+    "year": 1993,
+    "month": 10,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2001-07-20",
+   "ethiopian": {
+    "year": 1993,
+    "month": 11,
+    "day": 13
+   }
+  },
+  {
+   "gregorian": "2001-08-26",
+   "ethiopian": {
+    "year": 1993,
+    "month": 12,
+    "day": 20
+   }
+  },
+  {
+   "gregorian": "2001-09-10",
+   "ethiopian": {
+    "year": 1993,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2001-09-11",
+   "ethiopian": {
+    "year": 1994,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2001-10-02",
+   "ethiopian": {
+    "year": 1994,
+    "month": 1,
+    "day": 22
+   }
+  },
+  {
+   "gregorian": "2001-11-08",
+   "ethiopian": {
+    "year": 1994,
+    "month": 2,
+    "day": 29
+   }
+  },
+  {
+   "gregorian": "2001-12-15",
+   "ethiopian": {
+    "year": 1994,
+    "month": 4,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2002-01-21",
+   "ethiopian": {
+    "year": 1994,
+    "month": 5,
+    "day": 13
+   }
+  },
+  {
+   "gregorian": "2002-02-27",
+   "ethiopian": {
+    "year": 1994,
+    "month": 6,
+    "day": 20
+   }
+  },
+  {
+   "gregorian": "2002-04-05",
+   "ethiopian": {
+    "year": 1994,
+    "month": 7,
+    "day": 27
+   }
+  },
+  {
+   "gregorian": "2002-05-12",
+   "ethiopian": {
+    "year": 1994,
+    "month": 9,
+    "day": 4
+   }
+  },
+  {
+   "gregorian": "2002-06-18",
+   "ethiopian": {
+    "year": 1994,
+    "month": 10,
+    "day": 11
+   }
+  },
+  {
+   "gregorian": "2002-07-25",
+   "ethiopian": {
+    "year": 1994,
+    "month": 11,
+    "day": 18
+   }
+  },
+  {
+   "gregorian": "2002-08-31",
+   "ethiopian": {
+    "year": 1994,
+    "month": 12,
+    "day": 25
+   }
+  },
+  {
+   "gregorian": "2002-09-10",
+   "ethiopian": {
+    "year": 1994,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2002-09-11",
+   "ethiopian": {
+    "year": 1995,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2002-10-07",
+   "ethiopian": {
+    "year": 1995,
+    "month": 1,
+    "day": 27
+   }
+  },
+  {
+   "gregorian": "2002-11-13",
+   "ethiopian": {
+    "year": 1995,
+    "month": 3,
+    "day": 4
+   }
+  },
+  {
+   "gregorian": "2002-12-20",
+   "ethiopian": {
+    "year": 1995,
+    "month": 4,
+    "day": 11
+   }
+  },
+  {
+   "gregorian": "2003-01-26",
+   "ethiopian": {
+    "year": 1995,
+    "month": 5,
+    "day": 18
+   }
+  },
+  {
+   "gregorian": "2003-03-04",
+   "ethiopian": {
+    "year": 1995,
+    "month": 6,
+    "day": 25
+   }
+  },
+  {
+   "gregorian": "2003-04-10",
+   "ethiopian": {
+    "year": 1995,
+    "month": 8,
+    "day": 2
+   }
+  },
+  {
+   "gregorian": "2003-05-17",
+   "ethiopian": {
+    "year": 1995,
+    "month": 9,
+    "day": 9
+   }
+  },
+  {
+   "gregorian": "2003-06-23",
+   "ethiopian": {
+    "year": 1995,
+    "month": 10,
+    "day": 16
+   }
+  },
+  {
+   "gregorian": "2003-07-30",
+   "ethiopian": {
+    "year": 1995,
+    "month": 11,
+    "day": 23
+   }
+  },
+  {
+   "gregorian": "2003-09-05",
+   "ethiopian": {
+    "year": 1995,
+    "month": 12,
+    "day": 30
+   }
+  },
+  {
+   "gregorian": "2003-09-11",
+   "ethiopian": {
+    "year": 1995,
+    "month": 13,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2003-09-12",
+   "ethiopian": {
+    "year": 1996,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2003-10-12",
+   "ethiopian": {
+    "year": 1996,
+    "month": 2,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2003-11-18",
+   "ethiopian": {
+    "year": 1996,
+    "month": 3,
+    "day": 8
+   }
+  },
+  {
+   "gregorian": "2003-12-25",
+   "ethiopian": {
+    "year": 1996,
+    "month": 4,
+    "day": 15
+   }
+  },
+  {
+   "gregorian": "2004-01-31",
+   "ethiopian": {
+    "year": 1996,
+    "month": 5,
+    "day": 22
+   }
+  },
+  {
+   "gregorian": "2004-02-29",
+   "ethiopian": {
+    "year": 1996,
+    "month": 6,
+    "day": 21
+   }
+  },
+  {
+   "gregorian": "2004-03-08",
+   "ethiopian": {
+    "year": 1996,
+    "month": 6,
+    "day": 29
+   }
+  },
+  {
+   "gregorian": "2004-04-14",
+   "ethiopian": {
+    "year": 1996,
+    "month": 8,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2004-05-21",
+   "ethiopian": {
+    "year": 1996,
+    "month": 9,
+    "day": 13
+   }
+  },
+  {
+   "gregorian": "2004-06-27",
+   "ethiopian": {
+    "year": 1996,
+    "month": 10,
+    "day": 20
+   }
+  },
+  {
+   "gregorian": "2004-08-03",
+   "ethiopian": {
+    "year": 1996,
+    "month": 11,
+    "day": 27
+   }
+  },
+  {
+   "gregorian": "2004-09-09",
+   "ethiopian": {
+    "year": 1996,
+    "month": 13,
+    "day": 4
+   }
+  },
+  {
+   "gregorian": "2004-09-10",
+   "ethiopian": {
+    "year": 1996,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2004-09-11",
+   "ethiopian": {
+    "year": 1997,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2004-10-16",
+   "ethiopian": {
+    "year": 1997,
+    "month": 2,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2004-11-22",
+   "ethiopian": {
+    "year": 1997,
+    "month": 3,
+    "day": 13
+   }
+  },
+  {
+   "gregorian": "2004-12-29",
+   "ethiopian": {
+    "year": 1997,
+    "month": 4,
+    "day": 20
+   }
+  },
+  {
+   "gregorian": "2005-02-04",
+   "ethiopian": {
+    "year": 1997,
+    "month": 5,
+    "day": 27
+   }
+  },
+  {
+   "gregorian": "2005-03-13",
+   "ethiopian": {
+    "year": 1997,
+    "month": 7,
+    "day": 4
+   }
+  },
+  {
+   "gregorian": "2005-04-19",
+   "ethiopian": {
+    "year": 1997,
+    "month": 8,
+    "day": 11
+   }
+  },
+  {
+   "gregorian": "2005-05-26",
+   "ethiopian": {
+    "year": 1997,
+    "month": 9,
+    "day": 18
+   }
+  },
+  {
+   "gregorian": "2005-07-02",
+   "ethiopian": {
+    "year": 1997,
+    "month": 10,
+    "day": 25
+   }
+  },
+  {
+   "gregorian": "2005-08-08",
+   "ethiopian": {
+    "year": 1997,
+    "month": 12,
+    "day": 2
+   }
+  },
+  {
+   "gregorian": "2005-09-10",
+   "ethiopian": {
+    "year": 1997,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2005-09-11",
+   "ethiopian": {
+    "year": 1998,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2005-09-14",
+   "ethiopian": {
+    "year": 1998,
+    "month": 1,
+    "day": 4
+   }
+  },
+  {
+   "gregorian": "2005-10-21",
+   "ethiopian": {
+    "year": 1998,
+    "month": 2,
+    "day": 11
+   }
+  },
+  {
+   "gregorian": "2005-11-27",
+   "ethiopian": {
+    "year": 1998,
+    "month": 3,
+    "day": 18
+   }
+  },
+  {
+   "gregorian": "2006-01-03",
+   "ethiopian": {
+    "year": 1998,
+    "month": 4,
+    "day": 25
+   }
+  },
+  {
+   "gregorian": "2006-02-09",
+   "ethiopian": {
+    "year": 1998,
+    "month": 6,
+    "day": 2
+   }
+  },
+  {
+   "gregorian": "2006-03-18",
+   "ethiopian": {
+    "year": 1998,
+    "month": 7,
+    "day": 9
+   }
+  },
+  {
+   "gregorian": "2006-04-24",
+   "ethiopian": {
+    "year": 1998,
+    "month": 8,
+    "day": 16
+   }
+  },
+  {
+   "gregorian": "2006-05-31",
+   "ethiopian": {
+    "year": 1998,
+    "month": 9,
+    "day": 23
+   }
+  },
+  {
+   "gregorian": "2006-07-07",
+   "ethiopian": {
+    "year": 1998,
+    "month": 10,
+    "day": 30
+   }
+  },
+  {
+   "gregorian": "2006-08-13",
+   "ethiopian": {
+    "year": 1998,
+    "month": 12,
+    "day": 7
+   }
+  },
+  {
+   "gregorian": "2006-09-10",
+   "ethiopian": {
+    "year": 1998,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2006-09-11",
+   "ethiopian": {
+    "year": 1999,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2006-09-19",
+   "ethiopian": {
+    "year": 1999,
+    "month": 1,
+    "day": 9
+   }
+  },
+  {
+   "gregorian": "2006-10-26",
+   "ethiopian": {
+    "year": 1999,
+    "month": 2,
+    "day": 16
+   }
+  },
+  {
+   "gregorian": "2006-12-02",
+   "ethiopian": {
+    "year": 1999,
+    "month": 3,
+    "day": 23
+   }
+  },
+  {
+   "gregorian": "2007-01-08",
+   "ethiopian": {
+    "year": 1999,
+    "month": 4,
+    "day": 30
+   }
+  },
+  {
+   "gregorian": "2007-02-14",
+   "ethiopian": {
+    "year": 1999,
+    "month": 6,
+    "day": 7
+   }
+  },
+  {
+   "gregorian": "2007-03-23",
+   "ethiopian": {
+    "year": 1999,
+    "month": 7,
+    "day": 14
+   }
+  },
+  {
+   "gregorian": "2007-04-29",
+   "ethiopian": {
+    "year": 1999,
+    "month": 8,
+    "day": 21
+   }
+  },
+  {
+   "gregorian": "2007-06-05",
+   "ethiopian": {
+    "year": 1999,
+    "month": 9,
+    "day": 28
+   }
+  },
+  {
+   "gregorian": "2007-07-12",
+   "ethiopian": {
+    "year": 1999,
+    "month": 11,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2007-08-18",
+   "ethiopian": {
+    "year": 1999,
+    "month": 12,
+    "day": 12
+   }
+  },
+  {
+   "gregorian": "2007-09-11",
+   "ethiopian": {
+    "year": 1999,
+    "month": 13,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2007-09-12",
+   "ethiopian": {
+    "year": 2000,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2007-09-24",
+   "ethiopian": {
+    "year": 2000,
+    "month": 1,
+    "day": 13
+   }
+  },
+  {
+   "gregorian": "2007-10-31",
+   "ethiopian": {
+    "year": 2000,
+    "month": 2,
+    "day": 20
+   }
+  },
+  {
+   "gregorian": "2007-12-07",
+   "ethiopian": {
+    "year": 2000,
+    "month": 3,
+    "day": 27
+   }
+  },
+  {
+   "gregorian": "2008-01-13",
+   "ethiopian": {
+    "year": 2000,
+    "month": 5,
+    "day": 4
+   }
+  },
+  {
+   "gregorian": "2008-02-19",
+   "ethiopian": {
+    "year": 2000,
+    "month": 6,
+    "day": 11
+   }
+  },
+  {
+   "gregorian": "2008-03-27",
+   "ethiopian": {
+    "year": 2000,
+    "month": 7,
+    "day": 18
+   }
+  },
+  {
+   "gregorian": "2008-05-03",
+   "ethiopian": {
+    "year": 2000,
+    "month": 8,
+    "day": 25
+   }
+  },
+  {
+   "gregorian": "2008-06-09",
+   "ethiopian": {
+    "year": 2000,
+    "month": 10,
+    "day": 2
+   }
+  },
+  {
+   "gregorian": "2008-07-16",
+   "ethiopian": {
+    "year": 2000,
+    "month": 11,
+    "day": 9
+   }
+  },
+  {
+   "gregorian": "2008-08-22",
+   "ethiopian": {
+    "year": 2000,
+    "month": 12,
+    "day": 16
+   }
+  },
+  {
+   "gregorian": "2008-09-10",
+   "ethiopian": {
+    "year": 2000,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2008-09-11",
+   "ethiopian": {
+    "year": 2001,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2008-09-28",
+   "ethiopian": {
+    "year": 2001,
+    "month": 1,
+    "day": 18
+   }
+  },
+  {
+   "gregorian": "2008-11-04",
+   "ethiopian": {
+    "year": 2001,
+    "month": 2,
+    "day": 25
+   }
+  },
+  {
+   "gregorian": "2008-12-11",
+   "ethiopian": {
+    "year": 2001,
+    "month": 4,
+    "day": 2
+   }
+  },
+  {
+   "gregorian": "2009-01-17",
+   "ethiopian": {
+    "year": 2001,
+    "month": 5,
+    "day": 9
+   }
+  },
+  {
+   "gregorian": "2009-02-23",
+   "ethiopian": {
+    "year": 2001,
+    "month": 6,
+    "day": 16
+   }
+  },
+  {
+   "gregorian": "2009-04-01",
+   "ethiopian": {
+    "year": 2001,
+    "month": 7,
+    "day": 23
+   }
+  },
+  {
+   "gregorian": "2009-05-08",
+   "ethiopian": {
+    "year": 2001,
+    "month": 8,
+    "day": 30
+   }
+  },
+  {
+   "gregorian": "2009-06-14",
+   "ethiopian": {
+    "year": 2001,
+    "month": 10,
+    "day": 7
+   }
+  },
+  {
+   "gregorian": "2009-07-21",
+   "ethiopian": {
+    "year": 2001,
+    "month": 11,
+    "day": 14
+   }
+  },
+  {
+   "gregorian": "2009-08-27",
+   "ethiopian": {
+    "year": 2001,
+    "month": 12,
+    "day": 21
+   }
+  },
+  {
+   "gregorian": "2009-09-10",
+   "ethiopian": {
+    "year": 2001,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2009-09-11",
+   "ethiopian": {
+    "year": 2002,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2009-10-03",
+   "ethiopian": {
+    "year": 2002,
+    "month": 1,
+    "day": 23
+   }
+  },
+  {
+   "gregorian": "2009-11-09",
+   "ethiopian": {
+    "year": 2002,
+    "month": 2,
+    "day": 30
+   }
+  },
+  {
+   "gregorian": "2009-12-16",
+   "ethiopian": {
+    "year": 2002,
+    "month": 4,
+    "day": 7
+   }
+  },
+  {
+   "gregorian": "2010-01-22",
+   "ethiopian": {
+    "year": 2002,
+    "month": 5,
+    "day": 14
+   }
+  },
+  {
+   "gregorian": "2010-02-28",
+   "ethiopian": {
+    "year": 2002,
+    "month": 6,
+    "day": 21
+   }
+  },
+  {
+   "gregorian": "2010-04-06",
+   "ethiopian": {
+    "year": 2002,
+    "month": 7,
+    "day": 28
+   }
+  },
+  {
+   "gregorian": "2010-05-13",
+   "ethiopian": {
+    "year": 2002,
+    "month": 9,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2010-06-19",
+   "ethiopian": {
+    "year": 2002,
+    "month": 10,
+    "day": 12
+   }
+  },
+  {
+   "gregorian": "2010-07-26",
+   "ethiopian": {
+    "year": 2002,
+    "month": 11,
+    "day": 19
+   }
+  },
+  {
+   "gregorian": "2010-09-01",
+   "ethiopian": {
+    "year": 2002,
+    "month": 12,
+    "day": 26
+   }
+  },
+  {
+   "gregorian": "2010-09-10",
+   "ethiopian": {
+    "year": 2002,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2010-09-11",
+   "ethiopian": {
+    "year": 2003,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2010-10-08",
+   "ethiopian": {
+    "year": 2003,
+    "month": 1,
+    "day": 28
+   }
+  },
+  {
+   "gregorian": "2010-11-14",
+   "ethiopian": {
+    "year": 2003,
+    "month": 3,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2010-12-21",
+   "ethiopian": {
+    "year": 2003,
+    "month": 4,
+    "day": 12
+   }
+  },
+  {
+   "gregorian": "2011-01-27",
+   "ethiopian": {
+    "year": 2003,
+    "month": 5,
+    "day": 19
+   }
+  },
+  {
+   "gregorian": "2011-03-05",
+   "ethiopian": {
+    "year": 2003,
+    "month": 6,
+    "day": 26
+   }
+  },
+  {
+   "gregorian": "2011-04-11",
+   "ethiopian": {
+    "year": 2003,
+    "month": 8,
+    "day": 3
+   }
+  },
+  {
+   "gregorian": "2011-05-18",
+   "ethiopian": {
+    "year": 2003,
+    "month": 9,
+    "day": 10
+   }
+  },
+  {
+   "gregorian": "2011-06-24",
+   "ethiopian": {
+    "year": 2003,
+    "month": 10,
+    "day": 17
+   }
+  },
+  {
+   "gregorian": "2011-07-31",
+   "ethiopian": {
+    "year": 2003,
+    "month": 11,
+    "day": 24
+   }
+  },
+  {
+   "gregorian": "2011-09-06",
+   "ethiopian": {
+    "year": 2003,
+    "month": 13,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2011-09-11",
+   "ethiopian": {
+    "year": 2003,
+    "month": 13,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2011-09-12",
+   "ethiopian": {
+    "year": 2004,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2011-10-13",
+   "ethiopian": {
+    "year": 2004,
+    "month": 2,
+    "day": 2
+   }
+  },
+  {
+   "gregorian": "2011-11-19",
+   "ethiopian": {
+    "year": 2004,
+    "month": 3,
+    "day": 9
+   }
+  },
+  {
+   "gregorian": "2011-12-26",
+   "ethiopian": {
+    "year": 2004,
+    "month": 4,
+    "day": 16
+   }
+  },
+  {
+   "gregorian": "2012-02-01",
+   "ethiopian": {
+    "year": 2004,
+    "month": 5,
+    "day": 23
+   }
+  },
+  {
+   "gregorian": "2012-03-09",
+   "ethiopian": {
+    "year": 2004,
+    "month": 6,
+    "day": 30
+   }
+  },
+  {
+   "gregorian": "2012-04-15",
+   "ethiopian": {
+    "year": 2004,
+    "month": 8,
+    "day": 7
+   }
+  },
+  {
+   "gregorian": "2012-05-22",
+   "ethiopian": {
+    "year": 2004,
+    "month": 9,
+    "day": 14
+   }
+  },
+  {
+   "gregorian": "2012-06-28",
+   "ethiopian": {
+    "year": 2004,
+    "month": 10,
+    "day": 21
+   }
+  },
+  {
+   "gregorian": "2012-08-04",
+   "ethiopian": {
+    "year": 2004,
+    "month": 11,
+    "day": 28
+   }
+  },
+  {
+   "gregorian": "2012-09-10",
+   "ethiopian": {
+    "year": 2004,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2012-09-11",
+   "ethiopian": {
+    "year": 2005,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2012-10-17",
+   "ethiopian": {
+    "year": 2005,
+    "month": 2,
+    "day": 7
+   }
+  },
+  {
+   "gregorian": "2012-11-23",
+   "ethiopian": {
+    "year": 2005,
+    "month": 3,
+    "day": 14
+   }
+  },
+  {
+   "gregorian": "2012-12-30",
+   "ethiopian": {
+    "year": 2005,
+    "month": 4,
+    "day": 21
+   }
+  },
+  {
+   "gregorian": "2013-02-05",
+   "ethiopian": {
+    "year": 2005,
+    "month": 5,
+    "day": 28
+   }
+  },
+  {
+   "gregorian": "2013-03-14",
+   "ethiopian": {
+    "year": 2005,
+    "month": 7,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2013-04-20",
+   "ethiopian": {
+    "year": 2005,
+    "month": 8,
+    "day": 12
+   }
+  },
+  {
+   "gregorian": "2013-05-27",
+   "ethiopian": {
+    "year": 2005,
+    "month": 9,
+    "day": 19
+   }
+  },
+  {
+   "gregorian": "2013-07-03",
+   "ethiopian": {
+    "year": 2005,
+    "month": 10,
+    "day": 26
+   }
+  },
+  {
+   "gregorian": "2013-08-09",
+   "ethiopian": {
+    "year": 2005,
+    "month": 12,
+    "day": 3
+   }
+  },
+  {
+   "gregorian": "2013-09-10",
+   "ethiopian": {
+    "year": 2005,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2013-09-11",
+   "ethiopian": {
+    "year": 2006,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2013-09-15",
+   "ethiopian": {
+    "year": 2006,
+    "month": 1,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2013-10-22",
+   "ethiopian": {
+    "year": 2006,
+    "month": 2,
+    "day": 12
+   }
+  },
+  {
+   "gregorian": "2013-11-28",
+   "ethiopian": {
+    "year": 2006,
+    "month": 3,
+    "day": 19
+   }
+  },
+  {
+   "gregorian": "2014-01-04",
+   "ethiopian": {
+    "year": 2006,
+    "month": 4,
+    "day": 26
+   }
+  },
+  {
+   "gregorian": "2014-02-10",
+   "ethiopian": {
+    "year": 2006,
+    "month": 6,
+    "day": 3
+   }
+  },
+  {
+   "gregorian": "2014-03-19",
+   "ethiopian": {
+    "year": 2006,
+    "month": 7,
+    "day": 10
+   }
+  },
+  {
+   "gregorian": "2014-04-25",
+   "ethiopian": {
+    "year": 2006,
+    "month": 8,
+    "day": 17
+   }
+  },
+  {
+   "gregorian": "2014-06-01",
+   "ethiopian": {
+    "year": 2006,
+    "month": 9,
+    "day": 24
+   }
+  },
+  {
+   "gregorian": "2014-07-08",
+   "ethiopian": {
+    "year": 2006,
+    "month": 11,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2014-08-14",
+   "ethiopian": {
+    "year": 2006,
+    "month": 12,
+    "day": 8
+   }
+  },
+  {
+   "gregorian": "2014-09-10",
+   "ethiopian": {
+    "year": 2006,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2014-09-11",
+   "ethiopian": {
+    "year": 2007,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2014-09-20",
+   "ethiopian": {
+    "year": 2007,
+    "month": 1,
+    "day": 10
+   }
+  },
+  {
+   "gregorian": "2014-10-27",
+   "ethiopian": {
+    "year": 2007,
+    "month": 2,
+    "day": 17
+   }
+  },
+  {
+   "gregorian": "2014-12-03",
+   "ethiopian": {
+    "year": 2007,
+    "month": 3,
+    "day": 24
+   }
+  },
+  {
+   "gregorian": "2015-01-09",
+   "ethiopian": {
+    "year": 2007,
+    "month": 5,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2015-02-15",
+   "ethiopian": {
+    "year": 2007,
+    "month": 6,
+    "day": 8
+   }
+  },
+  {
+   "gregorian": "2015-03-24",
+   "ethiopian": {
+    "year": 2007,
+    "month": 7,
+    "day": 15
+   }
+  },
+  {
+   "gregorian": "2015-04-30",
+   "ethiopian": {
+    "year": 2007,
+    "month": 8,
+    "day": 22
+   }
+  },
+  {
+   "gregorian": "2015-06-06",
+   "ethiopian": {
+    "year": 2007,
+    "month": 9,
+    "day": 29
+   }
+  },
+  {
+   "gregorian": "2015-07-13",
+   "ethiopian": {
+    "year": 2007,
+    "month": 11,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2015-08-19",
+   "ethiopian": {
+    "year": 2007,
+    "month": 12,
+    "day": 13
+   }
+  },
+  {
+   "gregorian": "2015-09-11",
+   "ethiopian": {
+    "year": 2007,
+    "month": 13,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2015-09-12",
+   "ethiopian": {
+    "year": 2008,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2015-09-25",
+   "ethiopian": {
+    "year": 2008,
+    "month": 1,
+    "day": 14
+   }
+  },
+  {
+   "gregorian": "2015-11-01",
+   "ethiopian": {
+    "year": 2008,
+    "month": 2,
+    "day": 21
+   }
+  },
+  {
+   "gregorian": "2015-12-08",
+   "ethiopian": {
+    "year": 2008,
+    "month": 3,
+    "day": 28
+   }
+  },
+  {
+   "gregorian": "2016-01-14",
+   "ethiopian": {
+    "year": 2008,
+    "month": 5,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2016-02-20",
+   "ethiopian": {
+    "year": 2008,
+    "month": 6,
+    "day": 12
+   }
+  },
+  {
+   "gregorian": "2016-03-28",
+   "ethiopian": {
+    "year": 2008,
+    "month": 7,
+    "day": 19
+   }
+  },
+  {
+   "gregorian": "2016-05-04",
+   "ethiopian": {
+    "year": 2008,
+    "month": 8,
+    "day": 26
+   }
+  },
+  {
+   "gregorian": "2016-06-10",
+   "ethiopian": {
+    "year": 2008,
+    "month": 10,
+    "day": 3
+   }
+  },
+  {
+   "gregorian": "2016-07-17",
+   "ethiopian": {
+    "year": 2008,
+    "month": 11,
+    "day": 10
+   }
+  },
+  {
+   "gregorian": "2016-08-23",
+   "ethiopian": {
+    "year": 2008,
+    "month": 12,
+    "day": 17
+   }
+  },
+  {
+   "gregorian": "2016-09-10",
+   "ethiopian": {
+    "year": 2008,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2016-09-11",
+   "ethiopian": {
+    "year": 2009,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2016-09-29",
+   "ethiopian": {
+    "year": 2009,
+    "month": 1,
+    "day": 19
+   }
+  },
+  {
+   "gregorian": "2016-11-05",
+   "ethiopian": {
+    "year": 2009,
+    "month": 2,
+    "day": 26
+   }
+  },
+  {
+   "gregorian": "2016-12-12",
+   "ethiopian": {
+    "year": 2009,
+    "month": 4,
+    "day": 3
+   }
+  },
+  {
+   "gregorian": "2017-01-18",
+   "ethiopian": {
+    "year": 2009,
+    "month": 5,
+    "day": 10
+   }
+  },
+  {
+   "gregorian": "2017-02-24",
+   "ethiopian": {
+    "year": 2009,
+    "month": 6,
+    "day": 17
+   }
+  },
+  {
+   "gregorian": "2017-04-02",
+   "ethiopian": {
+    "year": 2009,
+    "month": 7,
+    "day": 24
+   }
+  },
+  {
+   "gregorian": "2017-05-09",
+   "ethiopian": {
+    "year": 2009,
+    "month": 9,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2017-06-15",
+   "ethiopian": {
+    "year": 2009,
+    "month": 10,
+    "day": 8
+   }
+  },
+  {
+   "gregorian": "2017-07-22",
+   "ethiopian": {
+    "year": 2009,
+    "month": 11,
+    "day": 15
+   }
+  },
+  {
+   "gregorian": "2017-08-28",
+   "ethiopian": {
+    "year": 2009,
+    "month": 12,
+    "day": 22
+   }
+  },
+  {
+   "gregorian": "2017-09-10",
+   "ethiopian": {
+    "year": 2009,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2017-09-11",
+   "ethiopian": {
+    "year": 2010,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2017-10-04",
+   "ethiopian": {
+    "year": 2010,
+    "month": 1,
+    "day": 24
+   }
+  },
+  {
+   "gregorian": "2017-11-10",
+   "ethiopian": {
+    "year": 2010,
+    "month": 3,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2017-12-17",
+   "ethiopian": {
+    "year": 2010,
+    "month": 4,
+    "day": 8
+   }
+  },
+  {
+   "gregorian": "2018-01-23",
+   "ethiopian": {
+    "year": 2010,
+    "month": 5,
+    "day": 15
+   }
+  },
+  {
+   "gregorian": "2018-03-01",
+   "ethiopian": {
+    "year": 2010,
+    "month": 6,
+    "day": 22
+   }
+  },
+  {
+   "gregorian": "2018-04-07",
+   "ethiopian": {
+    "year": 2010,
+    "month": 7,
+    "day": 29
+   }
+  },
+  {
+   "gregorian": "2018-05-14",
+   "ethiopian": {
+    "year": 2010,
+    "month": 9,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2018-06-20",
+   "ethiopian": {
+    "year": 2010,
+    "month": 10,
+    "day": 13
+   }
+  },
+  {
+   "gregorian": "2018-07-27",
+   "ethiopian": {
+    "year": 2010,
+    "month": 11,
+    "day": 20
+   }
+  },
+  {
+   "gregorian": "2018-09-02",
+   "ethiopian": {
+    "year": 2010,
+    "month": 12,
+    "day": 27
+   }
+  },
+  {
+   "gregorian": "2018-09-10",
+   "ethiopian": {
+    "year": 2010,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2018-09-11",
+   "ethiopian": {
+    "year": 2011,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2018-10-09",
+   "ethiopian": {
+    "year": 2011,
+    "month": 1,
+    "day": 29
+   }
+  },
+  {
+   "gregorian": "2018-11-15",
+   "ethiopian": {
+    "year": 2011,
+    "month": 3,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2018-12-22",
+   "ethiopian": {
+    "year": 2011,
+    "month": 4,
+    "day": 13
+   }
+  },
+  {
+   "gregorian": "2019-01-28",
+   "ethiopian": {
+    "year": 2011,
+    "month": 5,
+    "day": 20
+   }
+  },
+  {
+   "gregorian": "2019-03-06",
+   "ethiopian": {
+    "year": 2011,
+    "month": 6,
+    "day": 27
+   }
+  },
+  {
+   "gregorian": "2019-04-12",
+   "ethiopian": {
+    "year": 2011,
+    "month": 8,
+    "day": 4
+   }
+  },
+  {
+   "gregorian": "2019-05-19",
+   "ethiopian": {
+    "year": 2011,
+    "month": 9,
+    "day": 11
+   }
+  },
+  {
+   "gregorian": "2019-06-25",
+   "ethiopian": {
+    "year": 2011,
+    "month": 10,
+    "day": 18
+   }
+  },
+  {
+   "gregorian": "2019-08-01",
+   "ethiopian": {
+    "year": 2011,
+    "month": 11,
+    "day": 25
+   }
+  },
+  {
+   "gregorian": "2019-09-07",
+   "ethiopian": {
+    "year": 2011,
+    "month": 13,
+    "day": 2
+   }
+  },
+  {
+   "gregorian": "2019-09-11",
+   "ethiopian": {
+    "year": 2011,
+    "month": 13,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2019-09-12",
+   "ethiopian": {
+    "year": 2012,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2019-10-14",
+   "ethiopian": {
+    "year": 2012,
+    "month": 2,
+    "day": 3
+   }
+  },
+  {
+   "gregorian": "2019-11-20",
+   "ethiopian": {
+    "year": 2012,
+    "month": 3,
+    "day": 10
+   }
+  },
+  {
+   "gregorian": "2019-12-27",
+   "ethiopian": {
+    "year": 2012,
+    "month": 4,
+    "day": 17
+   }
+  },
+  {
+   "gregorian": "2020-02-02",
+   "ethiopian": {
+    "year": 2012,
+    "month": 5,
+    "day": 24
+   }
+  },
+  {
+   "gregorian": "2020-03-10",
+   "ethiopian": {
+    "year": 2012,
+    "month": 7,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2020-04-16",
+   "ethiopian": {
+    "year": 2012,
+    "month": 8,
+    "day": 8
+   }
+  },
+  {
+   "gregorian": "2020-05-23",
+   "ethiopian": {
+    "year": 2012,
+    "month": 9,
+    "day": 15
+   }
+  },
+  {
+   "gregorian": "2020-06-29",
+   "ethiopian": {
+    "year": 2012,
+    "month": 10,
+    "day": 22
+   }
+  },
+  {
+   "gregorian": "2020-08-05",
+   "ethiopian": {
+    "year": 2012,
+    "month": 11,
+    "day": 29
+   }
+  },
+  {
+   "gregorian": "2020-09-10",
+   "ethiopian": {
+    "year": 2012,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2020-09-11",
+   "ethiopian": {
+    "year": 2013,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2020-10-18",
+   "ethiopian": {
+    "year": 2013,
+    "month": 2,
+    "day": 8
+   }
+  },
+  {
+   "gregorian": "2020-11-24",
+   "ethiopian": {
+    "year": 2013,
+    "month": 3,
+    "day": 15
+   }
+  },
+  {
+   "gregorian": "2020-12-31",
+   "ethiopian": {
+    "year": 2013,
+    "month": 4,
+    "day": 22
+   }
+  },
+  {
+   "gregorian": "2021-02-06",
+   "ethiopian": {
+    "year": 2013,
+    "month": 5,
+    "day": 29
+   }
+  },
+  {
+   "gregorian": "2021-03-15",
+   "ethiopian": {
+    "year": 2013,
+    "month": 7,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2021-04-21",
+   "ethiopian": {
+    "year": 2013,
+    "month": 8,
+    "day": 13
+   }
+  },
+  {
+   "gregorian": "2021-05-28",
+   "ethiopian": {
+    "year": 2013,
+    "month": 9,
+    "day": 20
+   }
+  },
+  {
+   "gregorian": "2021-07-04",
+   "ethiopian": {
+    "year": 2013,
+    "month": 10,
+    "day": 27
+   }
+  },
+  {
+   "gregorian": "2021-08-10",
+   "ethiopian": {
+    "year": 2013,
+    "month": 12,
+    "day": 4
+   }
+  },
+  {
+   "gregorian": "2021-09-10",
+   "ethiopian": {
+    "year": 2013,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2021-09-11",
+   "ethiopian": {
+    "year": 2014,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2021-09-16",
+   "ethiopian": {
+    "year": 2014,
+    "month": 1,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2021-10-23",
+   "ethiopian": {
+    "year": 2014,
+    "month": 2,
+    "day": 13
+   }
+  },
+  {
+   "gregorian": "2021-11-29",
+   "ethiopian": {
+    "year": 2014,
+    "month": 3,
+    "day": 20
+   }
+  },
+  {
+   "gregorian": "2022-01-05",
+   "ethiopian": {
+    "year": 2014,
+    "month": 4,
+    "day": 27
+   }
+  },
+  {
+   "gregorian": "2022-02-11",
+   "ethiopian": {
+    "year": 2014,
+    "month": 6,
+    "day": 4
+   }
+  },
+  {
+   "gregorian": "2022-03-20",
+   "ethiopian": {
+    "year": 2014,
+    "month": 7,
+    "day": 11
+   }
+  },
+  {
+   "gregorian": "2022-04-26",
+   "ethiopian": {
+    "year": 2014,
+    "month": 8,
+    "day": 18
+   }
+  },
+  {
+   "gregorian": "2022-06-02",
+   "ethiopian": {
+    "year": 2014,
+    "month": 9,
+    "day": 25
+   }
+  },
+  {
+   "gregorian": "2022-07-09",
+   "ethiopian": {
+    "year": 2014,
+    "month": 11,
+    "day": 2
+   }
+  },
+  {
+   "gregorian": "2022-08-15",
+   "ethiopian": {
+    "year": 2014,
+    "month": 12,
+    "day": 9
+   }
+  },
+  {
+   "gregorian": "2022-09-10",
+   "ethiopian": {
+    "year": 2014,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2022-09-11",
+   "ethiopian": {
+    "year": 2015,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2022-09-21",
+   "ethiopian": {
+    "year": 2015,
+    "month": 1,
+    "day": 11
+   }
+  },
+  {
+   "gregorian": "2022-10-28",
+   "ethiopian": {
+    "year": 2015,
+    "month": 2,
+    "day": 18
+   }
+  },
+  {
+   "gregorian": "2022-12-04",
+   "ethiopian": {
+    "year": 2015,
+    "month": 3,
+    "day": 25
+   }
+  },
+  {
+   "gregorian": "2023-01-10",
+   "ethiopian": {
+    "year": 2015,
+    "month": 5,
+    "day": 2
+   }
+  },
+  {
+   "gregorian": "2023-02-16",
+   "ethiopian": {
+    "year": 2015,
+    "month": 6,
+    "day": 9
+   }
+  },
+  {
+   "gregorian": "2023-03-25",
+   "ethiopian": {
+    "year": 2015,
+    "month": 7,
+    "day": 16
+   }
+  },
+  {
+   "gregorian": "2023-05-01",
+   "ethiopian": {
+    "year": 2015,
+    "month": 8,
+    "day": 23
+   }
+  },
+  {
+   "gregorian": "2023-06-07",
+   "ethiopian": {
+    "year": 2015,
+    "month": 9,
+    "day": 30
+   }
+  },
+  {
+   "gregorian": "2023-07-14",
+   "ethiopian": {
+    "year": 2015,
+    "month": 11,
+    "day": 7
+   }
+  },
+  {
+   "gregorian": "2023-08-20",
+   "ethiopian": {
+    "year": 2015,
+    "month": 12,
+    "day": 14
+   }
+  },
+  {
+   "gregorian": "2023-09-11",
+   "ethiopian": {
+    "year": 2015,
+    "month": 13,
+    "day": 6
+   },
+   "note": "Pagume 6, 2015 (leap year)"
+  },
+  {
+   "gregorian": "2023-09-12",
+   "ethiopian": {
+    "year": 2016,
+    "month": 1,
+    "day": 1
+   },
+   "note": "Meskerem 1, 2016 (year after a leap year starts Sept 12)"
+  },
+  {
+   "gregorian": "2023-09-26",
+   "ethiopian": {
+    "year": 2016,
+    "month": 1,
+    "day": 15
+   }
+  },
+  {
+   "gregorian": "2023-11-02",
+   "ethiopian": {
+    "year": 2016,
+    "month": 2,
+    "day": 22
+   }
+  },
+  {
+   "gregorian": "2023-12-09",
+   "ethiopian": {
+    "year": 2016,
+    "month": 3,
+    "day": 29
+   }
+  },
+  {
+   "gregorian": "2024-01-15",
+   "ethiopian": {
+    "year": 2016,
+    "month": 5,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2024-02-21",
+   "ethiopian": {
+    "year": 2016,
+    "month": 6,
+    "day": 13
+   }
+  },
+  {
+   "gregorian": "2024-02-29",
+   "ethiopian": {
+    "year": 2016,
+    "month": 6,
+    "day": 21
+   }
+  },
+  {
+   "gregorian": "2024-03-29",
+   "ethiopian": {
+    "year": 2016,
+    "month": 7,
+    "day": 20
+   }
+  },
+  {
+   "gregorian": "2024-05-05",
+   "ethiopian": {
+    "year": 2016,
+    "month": 8,
+    "day": 27
+   }
+  },
+  {
+   "gregorian": "2024-06-11",
+   "ethiopian": {
+    "year": 2016,
+    "month": 10,
+    "day": 4
+   }
+  },
+  {
+   "gregorian": "2024-07-18",
+   "ethiopian": {
+    "year": 2016,
+    "month": 11,
+    "day": 11
+   }
+  },
+  {
+   "gregorian": "2024-08-24",
+   "ethiopian": {
+    "year": 2016,
+    "month": 12,
+    "day": 18
+   }
+  },
+  {
+   "gregorian": "2024-09-10",
+   "ethiopian": {
+    "year": 2016,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2024-09-11",
+   "ethiopian": {
+    "year": 2017,
+    "month": 1,
+    "day": 1
+   },
+   "note": "Meskerem 1, 2017"
+  },
+  {
+   "gregorian": "2024-09-30",
+   "ethiopian": {
+    "year": 2017,
+    "month": 1,
+    "day": 20
+   }
+  },
+  {
+   "gregorian": "2024-11-06",
+   "ethiopian": {
+    "year": 2017,
+    "month": 2,
+    "day": 27
+   }
+  },
+  {
+   "gregorian": "2024-12-13",
+   "ethiopian": {
+    "year": 2017,
+    "month": 4,
+    "day": 4
+   }
+  },
+  {
+   "gregorian": "2025-01-07",
+   "ethiopian": {
+    "year": 2017,
+    "month": 4,
+    "day": 29
+   },
+   "note": "Genna (Ethiopian Christmas), Tahsas 29, 2017"
+  },
+  {
+   "gregorian": "2025-01-19",
+   "ethiopian": {
+    "year": 2017,
+    "month": 5,
+    "day": 11
+   },
+   "note": "Timket, Tir 11, 2017"
+  },
+  {
+   "gregorian": "2025-02-25",
+   "ethiopian": {
+    "year": 2017,
+    "month": 6,
+    "day": 18
+   }
+  },
+  {
+   "gregorian": "2025-04-03",
+   "ethiopian": {
+    "year": 2017,
+    "month": 7,
+    "day": 25
+   }
+  },
+  {
+   "gregorian": "2025-05-10",
+   "ethiopian": {
+    "year": 2017,
+    "month": 9,
+    "day": 2
+   }
+  },
+  {
+   "gregorian": "2025-06-16",
+   "ethiopian": {
+    "year": 2017,
+    "month": 10,
+    "day": 9
+   }
+  },
+  {
+   "gregorian": "2025-07-23",
+   "ethiopian": {
+    "year": 2017,
+    "month": 11,
+    "day": 16
+   }
+  },
+  {
+   "gregorian": "2025-08-29",
+   "ethiopian": {
+    "year": 2017,
+    "month": 12,
+    "day": 23
+   }
+  },
+  {
+   "gregorian": "2025-09-10",
+   "ethiopian": {
+    "year": 2017,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2025-09-11",
+   "ethiopian": {
+    "year": 2018,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2025-10-05",
+   "ethiopian": {
+    "year": 2018,
+    "month": 1,
+    "day": 25
+   }
+  },
+  {
+   "gregorian": "2025-11-11",
+   "ethiopian": {
+    "year": 2018,
+    "month": 3,
+    "day": 2
+   }
+  },
+  {
+   "gregorian": "2025-12-18",
+   "ethiopian": {
+    "year": 2018,
+    "month": 4,
+    "day": 9
+   }
+  },
+  {
+   "gregorian": "2026-01-24",
+   "ethiopian": {
+    "year": 2018,
+    "month": 5,
+    "day": 16
+   }
+  },
+  {
+   "gregorian": "2026-03-02",
+   "ethiopian": {
+    "year": 2018,
+    "month": 6,
+    "day": 23
+   }
+  },
+  {
+   "gregorian": "2026-04-08",
+   "ethiopian": {
+    "year": 2018,
+    "month": 7,
+    "day": 30
+   }
+  },
+  {
+   "gregorian": "2026-05-15",
+   "ethiopian": {
+    "year": 2018,
+    "month": 9,
+    "day": 7
+   }
+  },
+  {
+   "gregorian": "2026-06-21",
+   "ethiopian": {
+    "year": 2018,
+    "month": 10,
+    "day": 14
+   }
+  },
+  {
+   "gregorian": "2026-07-08",
+   "ethiopian": {
+    "year": 2018,
+    "month": 11,
+    "day": 1
+   },
+   "note": "Hamle 1, 2018 (start of fiscal year)"
+  },
+  {
+   "gregorian": "2026-07-28",
+   "ethiopian": {
+    "year": 2018,
+    "month": 11,
+    "day": 21
+   }
+  },
+  {
+   "gregorian": "2026-09-03",
+   "ethiopian": {
+    "year": 2018,
+    "month": 12,
+    "day": 28
+   }
+  },
+  {
+   "gregorian": "2026-09-10",
+   "ethiopian": {
+    "year": 2018,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2026-09-11",
+   "ethiopian": {
+    "year": 2019,
+    "month": 1,
+    "day": 1
+   },
+   "note": "Meskerem 1, 2019"
+  },
+  {
+   "gregorian": "2026-10-10",
+   "ethiopian": {
+    "year": 2019,
+    "month": 1,
+    "day": 30
+   }
+  },
+  {
+   "gregorian": "2026-11-16",
+   "ethiopian": {
+    "year": 2019,
+    "month": 3,
+    "day": 7
+   }
+  },
+  {
+   "gregorian": "2026-11-29",
+   "ethiopian": {
+    "year": 2019,
+    "month": 3,
+    "day": 20
+   },
+   "note": "Hidar 20, 2019 (example in docs/13-api-design.md)"
+  },
+  {
+   "gregorian": "2026-12-23",
+   "ethiopian": {
+    "year": 2019,
+    "month": 4,
+    "day": 14
+   }
+  },
+  {
+   "gregorian": "2027-01-29",
+   "ethiopian": {
+    "year": 2019,
+    "month": 5,
+    "day": 21
+   }
+  },
+  {
+   "gregorian": "2027-03-07",
+   "ethiopian": {
+    "year": 2019,
+    "month": 6,
+    "day": 28
+   }
+  },
+  {
+   "gregorian": "2027-04-13",
+   "ethiopian": {
+    "year": 2019,
+    "month": 8,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2027-05-20",
+   "ethiopian": {
+    "year": 2019,
+    "month": 9,
+    "day": 12
+   }
+  },
+  {
+   "gregorian": "2027-06-26",
+   "ethiopian": {
+    "year": 2019,
+    "month": 10,
+    "day": 19
+   }
+  },
+  {
+   "gregorian": "2027-08-02",
+   "ethiopian": {
+    "year": 2019,
+    "month": 11,
+    "day": 26
+   }
+  },
+  {
+   "gregorian": "2027-09-08",
+   "ethiopian": {
+    "year": 2019,
+    "month": 13,
+    "day": 3
+   }
+  },
+  {
+   "gregorian": "2027-09-11",
+   "ethiopian": {
+    "year": 2019,
+    "month": 13,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2027-09-12",
+   "ethiopian": {
+    "year": 2020,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2027-10-15",
+   "ethiopian": {
+    "year": 2020,
+    "month": 2,
+    "day": 4
+   }
+  },
+  {
+   "gregorian": "2027-11-21",
+   "ethiopian": {
+    "year": 2020,
+    "month": 3,
+    "day": 11
+   }
+  },
+  {
+   "gregorian": "2027-12-28",
+   "ethiopian": {
+    "year": 2020,
+    "month": 4,
+    "day": 18
+   }
+  },
+  {
+   "gregorian": "2028-02-03",
+   "ethiopian": {
+    "year": 2020,
+    "month": 5,
+    "day": 25
+   }
+  },
+  {
+   "gregorian": "2028-02-29",
+   "ethiopian": {
+    "year": 2020,
+    "month": 6,
+    "day": 21
+   }
+  },
+  {
+   "gregorian": "2028-03-11",
+   "ethiopian": {
+    "year": 2020,
+    "month": 7,
+    "day": 2
+   }
+  },
+  {
+   "gregorian": "2028-04-17",
+   "ethiopian": {
+    "year": 2020,
+    "month": 8,
+    "day": 9
+   }
+  },
+  {
+   "gregorian": "2028-05-24",
+   "ethiopian": {
+    "year": 2020,
+    "month": 9,
+    "day": 16
+   }
+  },
+  {
+   "gregorian": "2028-06-30",
+   "ethiopian": {
+    "year": 2020,
+    "month": 10,
+    "day": 23
+   }
+  },
+  {
+   "gregorian": "2028-08-06",
+   "ethiopian": {
+    "year": 2020,
+    "month": 11,
+    "day": 30
+   }
+  },
+  {
+   "gregorian": "2028-09-10",
+   "ethiopian": {
+    "year": 2020,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2028-09-11",
+   "ethiopian": {
+    "year": 2021,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2028-09-12",
+   "ethiopian": {
+    "year": 2021,
+    "month": 1,
+    "day": 2
+   }
+  },
+  {
+   "gregorian": "2028-10-19",
+   "ethiopian": {
+    "year": 2021,
+    "month": 2,
+    "day": 9
+   }
+  },
+  {
+   "gregorian": "2028-11-25",
+   "ethiopian": {
+    "year": 2021,
+    "month": 3,
+    "day": 16
+   }
+  },
+  {
+   "gregorian": "2029-01-01",
+   "ethiopian": {
+    "year": 2021,
+    "month": 4,
+    "day": 23
+   }
+  },
+  {
+   "gregorian": "2029-02-07",
+   "ethiopian": {
+    "year": 2021,
+    "month": 5,
+    "day": 30
+   }
+  },
+  {
+   "gregorian": "2029-03-16",
+   "ethiopian": {
+    "year": 2021,
+    "month": 7,
+    "day": 7
+   }
+  },
+  {
+   "gregorian": "2029-04-22",
+   "ethiopian": {
+    "year": 2021,
+    "month": 8,
+    "day": 14
+   }
+  },
+  {
+   "gregorian": "2029-05-29",
+   "ethiopian": {
+    "year": 2021,
+    "month": 9,
+    "day": 21
+   }
+  },
+  {
+   "gregorian": "2029-07-05",
+   "ethiopian": {
+    "year": 2021,
+    "month": 10,
+    "day": 28
+   }
+  },
+  {
+   "gregorian": "2029-08-11",
+   "ethiopian": {
+    "year": 2021,
+    "month": 12,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2029-09-10",
+   "ethiopian": {
+    "year": 2021,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2029-09-11",
+   "ethiopian": {
+    "year": 2022,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2029-09-17",
+   "ethiopian": {
+    "year": 2022,
+    "month": 1,
+    "day": 7
+   }
+  },
+  {
+   "gregorian": "2029-10-24",
+   "ethiopian": {
+    "year": 2022,
+    "month": 2,
+    "day": 14
+   }
+  },
+  {
+   "gregorian": "2029-11-30",
+   "ethiopian": {
+    "year": 2022,
+    "month": 3,
+    "day": 21
+   }
+  },
+  {
+   "gregorian": "2030-01-06",
+   "ethiopian": {
+    "year": 2022,
+    "month": 4,
+    "day": 28
+   }
+  },
+  {
+   "gregorian": "2030-02-12",
+   "ethiopian": {
+    "year": 2022,
+    "month": 6,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2030-03-21",
+   "ethiopian": {
+    "year": 2022,
+    "month": 7,
+    "day": 12
+   }
+  },
+  {
+   "gregorian": "2030-04-27",
+   "ethiopian": {
+    "year": 2022,
+    "month": 8,
+    "day": 19
+   }
+  },
+  {
+   "gregorian": "2030-06-03",
+   "ethiopian": {
+    "year": 2022,
+    "month": 9,
+    "day": 26
+   }
+  },
+  {
+   "gregorian": "2030-07-10",
+   "ethiopian": {
+    "year": 2022,
+    "month": 11,
+    "day": 3
+   }
+  },
+  {
+   "gregorian": "2030-08-16",
+   "ethiopian": {
+    "year": 2022,
+    "month": 12,
+    "day": 10
+   }
+  },
+  {
+   "gregorian": "2030-09-10",
+   "ethiopian": {
+    "year": 2022,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2030-09-11",
+   "ethiopian": {
+    "year": 2023,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2030-09-22",
+   "ethiopian": {
+    "year": 2023,
+    "month": 1,
+    "day": 12
+   }
+  },
+  {
+   "gregorian": "2030-10-29",
+   "ethiopian": {
+    "year": 2023,
+    "month": 2,
+    "day": 19
+   }
+  },
+  {
+   "gregorian": "2030-12-05",
+   "ethiopian": {
+    "year": 2023,
+    "month": 3,
+    "day": 26
+   }
+  },
+  {
+   "gregorian": "2031-01-11",
+   "ethiopian": {
+    "year": 2023,
+    "month": 5,
+    "day": 3
+   }
+  },
+  {
+   "gregorian": "2031-02-17",
+   "ethiopian": {
+    "year": 2023,
+    "month": 6,
+    "day": 10
+   }
+  },
+  {
+   "gregorian": "2031-03-26",
+   "ethiopian": {
+    "year": 2023,
+    "month": 7,
+    "day": 17
+   }
+  },
+  {
+   "gregorian": "2031-05-02",
+   "ethiopian": {
+    "year": 2023,
+    "month": 8,
+    "day": 24
+   }
+  },
+  {
+   "gregorian": "2031-06-08",
+   "ethiopian": {
+    "year": 2023,
+    "month": 10,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2031-07-15",
+   "ethiopian": {
+    "year": 2023,
+    "month": 11,
+    "day": 8
+   }
+  },
+  {
+   "gregorian": "2031-08-21",
+   "ethiopian": {
+    "year": 2023,
+    "month": 12,
+    "day": 15
+   }
+  },
+  {
+   "gregorian": "2031-09-11",
+   "ethiopian": {
+    "year": 2023,
+    "month": 13,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2031-09-12",
+   "ethiopian": {
+    "year": 2024,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2031-09-27",
+   "ethiopian": {
+    "year": 2024,
+    "month": 1,
+    "day": 16
+   }
+  },
+  {
+   "gregorian": "2031-11-03",
+   "ethiopian": {
+    "year": 2024,
+    "month": 2,
+    "day": 23
+   }
+  },
+  {
+   "gregorian": "2031-12-10",
+   "ethiopian": {
+    "year": 2024,
+    "month": 3,
+    "day": 30
+   }
+  },
+  {
+   "gregorian": "2032-01-16",
+   "ethiopian": {
+    "year": 2024,
+    "month": 5,
+    "day": 7
+   }
+  },
+  {
+   "gregorian": "2032-02-22",
+   "ethiopian": {
+    "year": 2024,
+    "month": 6,
+    "day": 14
+   }
+  },
+  {
+   "gregorian": "2032-03-30",
+   "ethiopian": {
+    "year": 2024,
+    "month": 7,
+    "day": 21
+   }
+  },
+  {
+   "gregorian": "2032-05-06",
+   "ethiopian": {
+    "year": 2024,
+    "month": 8,
+    "day": 28
+   }
+  },
+  {
+   "gregorian": "2032-06-12",
+   "ethiopian": {
+    "year": 2024,
+    "month": 10,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2032-07-19",
+   "ethiopian": {
+    "year": 2024,
+    "month": 11,
+    "day": 12
+   }
+  },
+  {
+   "gregorian": "2032-08-25",
+   "ethiopian": {
+    "year": 2024,
+    "month": 12,
+    "day": 19
+   }
+  },
+  {
+   "gregorian": "2032-09-10",
+   "ethiopian": {
+    "year": 2024,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2032-09-11",
+   "ethiopian": {
+    "year": 2025,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2032-10-01",
+   "ethiopian": {
+    "year": 2025,
+    "month": 1,
+    "day": 21
+   }
+  },
+  {
+   "gregorian": "2032-11-07",
+   "ethiopian": {
+    "year": 2025,
+    "month": 2,
+    "day": 28
+   }
+  },
+  {
+   "gregorian": "2032-12-14",
+   "ethiopian": {
+    "year": 2025,
+    "month": 4,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2033-01-20",
+   "ethiopian": {
+    "year": 2025,
+    "month": 5,
+    "day": 12
+   }
+  },
+  {
+   "gregorian": "2033-02-26",
+   "ethiopian": {
+    "year": 2025,
+    "month": 6,
+    "day": 19
+   }
+  },
+  {
+   "gregorian": "2033-04-04",
+   "ethiopian": {
+    "year": 2025,
+    "month": 7,
+    "day": 26
+   }
+  },
+  {
+   "gregorian": "2033-05-11",
+   "ethiopian": {
+    "year": 2025,
+    "month": 9,
+    "day": 3
+   }
+  },
+  {
+   "gregorian": "2033-06-17",
+   "ethiopian": {
+    "year": 2025,
+    "month": 10,
+    "day": 10
+   }
+  },
+  {
+   "gregorian": "2033-07-24",
+   "ethiopian": {
+    "year": 2025,
+    "month": 11,
+    "day": 17
+   }
+  },
+  {
+   "gregorian": "2033-08-30",
+   "ethiopian": {
+    "year": 2025,
+    "month": 12,
+    "day": 24
+   }
+  },
+  {
+   "gregorian": "2033-09-10",
+   "ethiopian": {
+    "year": 2025,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2033-09-11",
+   "ethiopian": {
+    "year": 2026,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2033-10-06",
+   "ethiopian": {
+    "year": 2026,
+    "month": 1,
+    "day": 26
+   }
+  },
+  {
+   "gregorian": "2033-11-12",
+   "ethiopian": {
+    "year": 2026,
+    "month": 3,
+    "day": 3
+   }
+  },
+  {
+   "gregorian": "2033-12-19",
+   "ethiopian": {
+    "year": 2026,
+    "month": 4,
+    "day": 10
+   }
+  },
+  {
+   "gregorian": "2034-01-25",
+   "ethiopian": {
+    "year": 2026,
+    "month": 5,
+    "day": 17
+   }
+  },
+  {
+   "gregorian": "2034-03-03",
+   "ethiopian": {
+    "year": 2026,
+    "month": 6,
+    "day": 24
+   }
+  },
+  {
+   "gregorian": "2034-04-09",
+   "ethiopian": {
+    "year": 2026,
+    "month": 8,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2034-05-16",
+   "ethiopian": {
+    "year": 2026,
+    "month": 9,
+    "day": 8
+   }
+  },
+  {
+   "gregorian": "2034-06-22",
+   "ethiopian": {
+    "year": 2026,
+    "month": 10,
+    "day": 15
+   }
+  },
+  {
+   "gregorian": "2034-07-29",
+   "ethiopian": {
+    "year": 2026,
+    "month": 11,
+    "day": 22
+   }
+  },
+  {
+   "gregorian": "2034-09-04",
+   "ethiopian": {
+    "year": 2026,
+    "month": 12,
+    "day": 29
+   }
+  },
+  {
+   "gregorian": "2034-09-10",
+   "ethiopian": {
+    "year": 2026,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2034-09-11",
+   "ethiopian": {
+    "year": 2027,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2034-10-11",
+   "ethiopian": {
+    "year": 2027,
+    "month": 2,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2034-11-17",
+   "ethiopian": {
+    "year": 2027,
+    "month": 3,
+    "day": 8
+   }
+  },
+  {
+   "gregorian": "2034-12-24",
+   "ethiopian": {
+    "year": 2027,
+    "month": 4,
+    "day": 15
+   }
+  },
+  {
+   "gregorian": "2035-01-30",
+   "ethiopian": {
+    "year": 2027,
+    "month": 5,
+    "day": 22
+   }
+  },
+  {
+   "gregorian": "2035-03-08",
+   "ethiopian": {
+    "year": 2027,
+    "month": 6,
+    "day": 29
+   }
+  },
+  {
+   "gregorian": "2035-04-14",
+   "ethiopian": {
+    "year": 2027,
+    "month": 8,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2035-05-21",
+   "ethiopian": {
+    "year": 2027,
+    "month": 9,
+    "day": 13
+   }
+  },
+  {
+   "gregorian": "2035-06-27",
+   "ethiopian": {
+    "year": 2027,
+    "month": 10,
+    "day": 20
+   }
+  },
+  {
+   "gregorian": "2035-08-03",
+   "ethiopian": {
+    "year": 2027,
+    "month": 11,
+    "day": 27
+   }
+  },
+  {
+   "gregorian": "2035-09-09",
+   "ethiopian": {
+    "year": 2027,
+    "month": 13,
+    "day": 4
+   }
+  },
+  {
+   "gregorian": "2035-09-11",
+   "ethiopian": {
+    "year": 2027,
+    "month": 13,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2035-09-12",
+   "ethiopian": {
+    "year": 2028,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2035-10-16",
+   "ethiopian": {
+    "year": 2028,
+    "month": 2,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2035-11-22",
+   "ethiopian": {
+    "year": 2028,
+    "month": 3,
+    "day": 12
+   }
+  },
+  {
+   "gregorian": "2035-12-29",
+   "ethiopian": {
+    "year": 2028,
+    "month": 4,
+    "day": 19
+   }
+  },
+  {
+   "gregorian": "2036-02-04",
+   "ethiopian": {
+    "year": 2028,
+    "month": 5,
+    "day": 26
+   }
+  },
+  {
+   "gregorian": "2036-03-12",
+   "ethiopian": {
+    "year": 2028,
+    "month": 7,
+    "day": 3
+   }
+  },
+  {
+   "gregorian": "2036-04-18",
+   "ethiopian": {
+    "year": 2028,
+    "month": 8,
+    "day": 10
+   }
+  },
+  {
+   "gregorian": "2036-05-25",
+   "ethiopian": {
+    "year": 2028,
+    "month": 9,
+    "day": 17
+   }
+  },
+  {
+   "gregorian": "2036-07-01",
+   "ethiopian": {
+    "year": 2028,
+    "month": 10,
+    "day": 24
+   }
+  },
+  {
+   "gregorian": "2036-08-07",
+   "ethiopian": {
+    "year": 2028,
+    "month": 12,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2036-09-10",
+   "ethiopian": {
+    "year": 2028,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2036-09-11",
+   "ethiopian": {
+    "year": 2029,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2036-09-13",
+   "ethiopian": {
+    "year": 2029,
+    "month": 1,
+    "day": 3
+   }
+  },
+  {
+   "gregorian": "2036-10-20",
+   "ethiopian": {
+    "year": 2029,
+    "month": 2,
+    "day": 10
+   }
+  },
+  {
+   "gregorian": "2036-11-26",
+   "ethiopian": {
+    "year": 2029,
+    "month": 3,
+    "day": 17
+   }
+  },
+  {
+   "gregorian": "2037-01-02",
+   "ethiopian": {
+    "year": 2029,
+    "month": 4,
+    "day": 24
+   }
+  },
+  {
+   "gregorian": "2037-02-08",
+   "ethiopian": {
+    "year": 2029,
+    "month": 6,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2037-03-17",
+   "ethiopian": {
+    "year": 2029,
+    "month": 7,
+    "day": 8
+   }
+  },
+  {
+   "gregorian": "2037-04-23",
+   "ethiopian": {
+    "year": 2029,
+    "month": 8,
+    "day": 15
+   }
+  },
+  {
+   "gregorian": "2037-05-30",
+   "ethiopian": {
+    "year": 2029,
+    "month": 9,
+    "day": 22
+   }
+  },
+  {
+   "gregorian": "2037-07-06",
+   "ethiopian": {
+    "year": 2029,
+    "month": 10,
+    "day": 29
+   }
+  },
+  {
+   "gregorian": "2037-08-12",
+   "ethiopian": {
+    "year": 2029,
+    "month": 12,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2037-09-10",
+   "ethiopian": {
+    "year": 2029,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2037-09-11",
+   "ethiopian": {
+    "year": 2030,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2037-09-18",
+   "ethiopian": {
+    "year": 2030,
+    "month": 1,
+    "day": 8
+   }
+  },
+  {
+   "gregorian": "2037-10-25",
+   "ethiopian": {
+    "year": 2030,
+    "month": 2,
+    "day": 15
+   }
+  },
+  {
+   "gregorian": "2037-12-01",
+   "ethiopian": {
+    "year": 2030,
+    "month": 3,
+    "day": 22
+   }
+  },
+  {
+   "gregorian": "2038-01-07",
+   "ethiopian": {
+    "year": 2030,
+    "month": 4,
+    "day": 29
+   }
+  },
+  {
+   "gregorian": "2038-02-13",
+   "ethiopian": {
+    "year": 2030,
+    "month": 6,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2038-03-22",
+   "ethiopian": {
+    "year": 2030,
+    "month": 7,
+    "day": 13
+   }
+  },
+  {
+   "gregorian": "2038-04-28",
+   "ethiopian": {
+    "year": 2030,
+    "month": 8,
+    "day": 20
+   }
+  },
+  {
+   "gregorian": "2038-06-04",
+   "ethiopian": {
+    "year": 2030,
+    "month": 9,
+    "day": 27
+   }
+  },
+  {
+   "gregorian": "2038-07-11",
+   "ethiopian": {
+    "year": 2030,
+    "month": 11,
+    "day": 4
+   }
+  },
+  {
+   "gregorian": "2038-08-17",
+   "ethiopian": {
+    "year": 2030,
+    "month": 12,
+    "day": 11
+   }
+  },
+  {
+   "gregorian": "2038-09-10",
+   "ethiopian": {
+    "year": 2030,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2038-09-11",
+   "ethiopian": {
+    "year": 2031,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2038-09-23",
+   "ethiopian": {
+    "year": 2031,
+    "month": 1,
+    "day": 13
+   }
+  },
+  {
+   "gregorian": "2038-10-30",
+   "ethiopian": {
+    "year": 2031,
+    "month": 2,
+    "day": 20
+   }
+  },
+  {
+   "gregorian": "2038-12-06",
+   "ethiopian": {
+    "year": 2031,
+    "month": 3,
+    "day": 27
+   }
+  },
+  {
+   "gregorian": "2039-01-12",
+   "ethiopian": {
+    "year": 2031,
+    "month": 5,
+    "day": 4
+   }
+  },
+  {
+   "gregorian": "2039-02-18",
+   "ethiopian": {
+    "year": 2031,
+    "month": 6,
+    "day": 11
+   }
+  },
+  {
+   "gregorian": "2039-03-27",
+   "ethiopian": {
+    "year": 2031,
+    "month": 7,
+    "day": 18
+   }
+  },
+  {
+   "gregorian": "2039-05-03",
+   "ethiopian": {
+    "year": 2031,
+    "month": 8,
+    "day": 25
+   }
+  },
+  {
+   "gregorian": "2039-06-09",
+   "ethiopian": {
+    "year": 2031,
+    "month": 10,
+    "day": 2
+   }
+  },
+  {
+   "gregorian": "2039-07-16",
+   "ethiopian": {
+    "year": 2031,
+    "month": 11,
+    "day": 9
+   }
+  },
+  {
+   "gregorian": "2039-08-22",
+   "ethiopian": {
+    "year": 2031,
+    "month": 12,
+    "day": 16
+   }
+  },
+  {
+   "gregorian": "2039-09-11",
+   "ethiopian": {
+    "year": 2031,
+    "month": 13,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2039-09-12",
+   "ethiopian": {
+    "year": 2032,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2039-09-28",
+   "ethiopian": {
+    "year": 2032,
+    "month": 1,
+    "day": 17
+   }
+  },
+  {
+   "gregorian": "2039-11-04",
+   "ethiopian": {
+    "year": 2032,
+    "month": 2,
+    "day": 24
+   }
+  },
+  {
+   "gregorian": "2039-12-11",
+   "ethiopian": {
+    "year": 2032,
+    "month": 4,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2040-01-17",
+   "ethiopian": {
+    "year": 2032,
+    "month": 5,
+    "day": 8
+   }
+  },
+  {
+   "gregorian": "2040-02-23",
+   "ethiopian": {
+    "year": 2032,
+    "month": 6,
+    "day": 15
+   }
+  },
+  {
+   "gregorian": "2040-03-31",
+   "ethiopian": {
+    "year": 2032,
+    "month": 7,
+    "day": 22
+   }
+  },
+  {
+   "gregorian": "2040-05-07",
+   "ethiopian": {
+    "year": 2032,
+    "month": 8,
+    "day": 29
+   }
+  },
+  {
+   "gregorian": "2040-06-13",
+   "ethiopian": {
+    "year": 2032,
+    "month": 10,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2040-07-20",
+   "ethiopian": {
+    "year": 2032,
+    "month": 11,
+    "day": 13
+   }
+  },
+  {
+   "gregorian": "2040-08-26",
+   "ethiopian": {
+    "year": 2032,
+    "month": 12,
+    "day": 20
+   }
+  },
+  {
+   "gregorian": "2040-09-10",
+   "ethiopian": {
+    "year": 2032,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2040-09-11",
+   "ethiopian": {
+    "year": 2033,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2040-10-02",
+   "ethiopian": {
+    "year": 2033,
+    "month": 1,
+    "day": 22
+   }
+  },
+  {
+   "gregorian": "2040-11-08",
+   "ethiopian": {
+    "year": 2033,
+    "month": 2,
+    "day": 29
+   }
+  },
+  {
+   "gregorian": "2040-12-15",
+   "ethiopian": {
+    "year": 2033,
+    "month": 4,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2041-01-21",
+   "ethiopian": {
+    "year": 2033,
+    "month": 5,
+    "day": 13
+   }
+  },
+  {
+   "gregorian": "2041-02-27",
+   "ethiopian": {
+    "year": 2033,
+    "month": 6,
+    "day": 20
+   }
+  },
+  {
+   "gregorian": "2041-04-05",
+   "ethiopian": {
+    "year": 2033,
+    "month": 7,
+    "day": 27
+   }
+  },
+  {
+   "gregorian": "2041-05-12",
+   "ethiopian": {
+    "year": 2033,
+    "month": 9,
+    "day": 4
+   }
+  },
+  {
+   "gregorian": "2041-06-18",
+   "ethiopian": {
+    "year": 2033,
+    "month": 10,
+    "day": 11
+   }
+  },
+  {
+   "gregorian": "2041-07-25",
+   "ethiopian": {
+    "year": 2033,
+    "month": 11,
+    "day": 18
+   }
+  },
+  {
+   "gregorian": "2041-08-31",
+   "ethiopian": {
+    "year": 2033,
+    "month": 12,
+    "day": 25
+   }
+  },
+  {
+   "gregorian": "2041-09-10",
+   "ethiopian": {
+    "year": 2033,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2041-09-11",
+   "ethiopian": {
+    "year": 2034,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2041-10-07",
+   "ethiopian": {
+    "year": 2034,
+    "month": 1,
+    "day": 27
+   }
+  },
+  {
+   "gregorian": "2041-11-13",
+   "ethiopian": {
+    "year": 2034,
+    "month": 3,
+    "day": 4
+   }
+  },
+  {
+   "gregorian": "2041-12-20",
+   "ethiopian": {
+    "year": 2034,
+    "month": 4,
+    "day": 11
+   }
+  },
+  {
+   "gregorian": "2042-01-26",
+   "ethiopian": {
+    "year": 2034,
+    "month": 5,
+    "day": 18
+   }
+  },
+  {
+   "gregorian": "2042-03-04",
+   "ethiopian": {
+    "year": 2034,
+    "month": 6,
+    "day": 25
+   }
+  },
+  {
+   "gregorian": "2042-04-10",
+   "ethiopian": {
+    "year": 2034,
+    "month": 8,
+    "day": 2
+   }
+  },
+  {
+   "gregorian": "2042-05-17",
+   "ethiopian": {
+    "year": 2034,
+    "month": 9,
+    "day": 9
+   }
+  },
+  {
+   "gregorian": "2042-06-23",
+   "ethiopian": {
+    "year": 2034,
+    "month": 10,
+    "day": 16
+   }
+  },
+  {
+   "gregorian": "2042-07-30",
+   "ethiopian": {
+    "year": 2034,
+    "month": 11,
+    "day": 23
+   }
+  },
+  {
+   "gregorian": "2042-09-05",
+   "ethiopian": {
+    "year": 2034,
+    "month": 12,
+    "day": 30
+   }
+  },
+  {
+   "gregorian": "2042-09-10",
+   "ethiopian": {
+    "year": 2034,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2042-09-11",
+   "ethiopian": {
+    "year": 2035,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2042-10-12",
+   "ethiopian": {
+    "year": 2035,
+    "month": 2,
+    "day": 2
+   }
+  },
+  {
+   "gregorian": "2042-11-18",
+   "ethiopian": {
+    "year": 2035,
+    "month": 3,
+    "day": 9
+   }
+  },
+  {
+   "gregorian": "2042-12-25",
+   "ethiopian": {
+    "year": 2035,
+    "month": 4,
+    "day": 16
+   }
+  },
+  {
+   "gregorian": "2043-01-31",
+   "ethiopian": {
+    "year": 2035,
+    "month": 5,
+    "day": 23
+   }
+  },
+  {
+   "gregorian": "2043-03-09",
+   "ethiopian": {
+    "year": 2035,
+    "month": 6,
+    "day": 30
+   }
+  },
+  {
+   "gregorian": "2043-04-15",
+   "ethiopian": {
+    "year": 2035,
+    "month": 8,
+    "day": 7
+   }
+  },
+  {
+   "gregorian": "2043-05-22",
+   "ethiopian": {
+    "year": 2035,
+    "month": 9,
+    "day": 14
+   }
+  },
+  {
+   "gregorian": "2043-06-28",
+   "ethiopian": {
+    "year": 2035,
+    "month": 10,
+    "day": 21
+   }
+  },
+  {
+   "gregorian": "2043-08-04",
+   "ethiopian": {
+    "year": 2035,
+    "month": 11,
+    "day": 28
+   }
+  },
+  {
+   "gregorian": "2043-09-10",
+   "ethiopian": {
+    "year": 2035,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2043-09-11",
+   "ethiopian": {
+    "year": 2035,
+    "month": 13,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2043-09-12",
+   "ethiopian": {
+    "year": 2036,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2043-10-17",
+   "ethiopian": {
+    "year": 2036,
+    "month": 2,
+    "day": 6
+   }
+  },
+  {
+   "gregorian": "2043-11-23",
+   "ethiopian": {
+    "year": 2036,
+    "month": 3,
+    "day": 13
+   }
+  },
+  {
+   "gregorian": "2043-12-30",
+   "ethiopian": {
+    "year": 2036,
+    "month": 4,
+    "day": 20
+   }
+  },
+  {
+   "gregorian": "2044-02-05",
+   "ethiopian": {
+    "year": 2036,
+    "month": 5,
+    "day": 27
+   }
+  },
+  {
+   "gregorian": "2044-03-13",
+   "ethiopian": {
+    "year": 2036,
+    "month": 7,
+    "day": 4
+   }
+  },
+  {
+   "gregorian": "2044-04-19",
+   "ethiopian": {
+    "year": 2036,
+    "month": 8,
+    "day": 11
+   }
+  },
+  {
+   "gregorian": "2044-05-26",
+   "ethiopian": {
+    "year": 2036,
+    "month": 9,
+    "day": 18
+   }
+  },
+  {
+   "gregorian": "2044-07-02",
+   "ethiopian": {
+    "year": 2036,
+    "month": 10,
+    "day": 25
+   }
+  },
+  {
+   "gregorian": "2044-08-08",
+   "ethiopian": {
+    "year": 2036,
+    "month": 12,
+    "day": 2
+   }
+  },
+  {
+   "gregorian": "2044-09-10",
+   "ethiopian": {
+    "year": 2036,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2044-09-11",
+   "ethiopian": {
+    "year": 2037,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2044-09-14",
+   "ethiopian": {
+    "year": 2037,
+    "month": 1,
+    "day": 4
+   }
+  },
+  {
+   "gregorian": "2044-10-21",
+   "ethiopian": {
+    "year": 2037,
+    "month": 2,
+    "day": 11
+   }
+  },
+  {
+   "gregorian": "2044-11-27",
+   "ethiopian": {
+    "year": 2037,
+    "month": 3,
+    "day": 18
+   }
+  },
+  {
+   "gregorian": "2045-01-03",
+   "ethiopian": {
+    "year": 2037,
+    "month": 4,
+    "day": 25
+   }
+  },
+  {
+   "gregorian": "2045-02-09",
+   "ethiopian": {
+    "year": 2037,
+    "month": 6,
+    "day": 2
+   }
+  },
+  {
+   "gregorian": "2045-03-18",
+   "ethiopian": {
+    "year": 2037,
+    "month": 7,
+    "day": 9
+   }
+  },
+  {
+   "gregorian": "2045-04-24",
+   "ethiopian": {
+    "year": 2037,
+    "month": 8,
+    "day": 16
+   }
+  },
+  {
+   "gregorian": "2045-05-31",
+   "ethiopian": {
+    "year": 2037,
+    "month": 9,
+    "day": 23
+   }
+  },
+  {
+   "gregorian": "2045-07-07",
+   "ethiopian": {
+    "year": 2037,
+    "month": 10,
+    "day": 30
+   }
+  },
+  {
+   "gregorian": "2045-08-13",
+   "ethiopian": {
+    "year": 2037,
+    "month": 12,
+    "day": 7
+   }
+  },
+  {
+   "gregorian": "2045-09-10",
+   "ethiopian": {
+    "year": 2037,
+    "month": 13,
+    "day": 5
+   }
+  },
+  {
+   "gregorian": "2045-09-11",
+   "ethiopian": {
+    "year": 2038,
+    "month": 1,
+    "day": 1
+   }
+  },
+  {
+   "gregorian": "2045-09-19",
+   "ethiopian": {
+    "year": 2038,
+    "month": 1,
+    "day": 9
+   }
+  },
+  {
+   "gregorian": "2045-10-26",
+   "ethiopian": {
+    "year": 2038,
+    "month": 2,
+    "day": 16
+   }
+  },
+  {
+   "gregorian": "2045-12-02",
+   "ethiopian": {
+    "year": 2038,
+    "month": 3,
+    "day": 23
+   }
+  },
+  {
+   "gregorian": "2046-09-10",
+   "ethiopian": {
+    "year": 2038,
+    "month": 13,
+    "day": 5
+   }
+  }
+ ]
+}
