@@ -46,12 +46,14 @@ What the database enforces (`db/setup/01-database-security.sql`):
 cd web
 pnpm install
 pnpm dev                     # staff app on http://localhost:3000, portal on http://localhost:3001
+NEXT_PUBLIC_API_MODE=mock pnpm --filter @sacco/staff dev   # staff app on sample data (no API needed)
 pnpm lint
 pnpm typecheck
 pnpm test                    # Vitest (money, calendar, components)
 pnpm build                   # production builds (standalone, with assets copied)
 pnpm storybook               # component workshop on http://localhost:6006
-pnpm e2e                     # Playwright smoke tests against the production builds (run pnpm build first)
+pnpm e2e                     # Playwright: smoke tests on the production builds (run pnpm build first)
+                             # and screen tests on the staff app in sample-data mode (started automatically)
 pnpm generate:api            # regenerate API clients (set SACCO_API_URL once the .NET API runs)
 ```
 
@@ -64,9 +66,17 @@ web/
 ├─ packages/config   TypeScript and ESLint configs
 ├─ packages/lib      money (decimal.js) and Ethiopian calendar — no Next.js imports
 ├─ packages/ui       Tailwind v4 theme, SACCO components (MoneyText, DateText), Storybook
-├─ packages/api-client  typed clients generated from the OpenAPI specs
-└─ e2e/              Playwright smoke tests
+├─ packages/api-client  typed clients generated from the OpenAPI specs (specs/*.json are binding contracts)
+├─ packages/mocks    sample data: Mock Service Worker handlers for the contracts (development only)
+└─ e2e/              Playwright tests
 ```
+
+### Sample-data mode (until the .NET API exists)
+
+- Start the staff app with `NEXT_PUBLIC_API_MODE=mock`. The server answers its own API calls from `packages/mocks` (deterministic Ethiopian sample data) and a yellow "Sample data" banner shows on every page.
+- Open http://localhost:3000 — you are sent to **Development sign-in** (`/en/dev/sign-in`). Pick a role (Teller / Cashier, Manager, Auditor, …, or "No module access") to see the screens with that role's permissions. Choose again at any time to switch roles.
+- The sign-in page and the sample data exist only in this mode. A normal build swaps `@sacco/mocks` for an empty stub (`apps/staff/lib/no-sample-data.ts`); `node scripts/check-no-sample-data.mjs apps/staff/.next` proves it (CI runs it). A production build made with `NEXT_PUBLIC_API_MODE=mock` refuses to start.
+- Routes the sample data doesn't cover yet answer `404 MOCK_ROUTE_NOT_IMPLEMENTED`.
 
 Production run (no Docker): after `pnpm build`, deploy `apps/<app>/.next/standalone` and start it with `node apps/<app>/server.js` (environment: `PORT`, `HOSTNAME`). Static assets are already copied in by the `postbuild` step. `/api/health` answers `{"status":"ok"}` for health checks.
 

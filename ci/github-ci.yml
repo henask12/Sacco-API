@@ -71,6 +71,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+      - run: node scripts/check-no-sample-data.mjs apps/staff/.next
       - run: pnpm --filter @sacco/ui build-storybook
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm e2e
