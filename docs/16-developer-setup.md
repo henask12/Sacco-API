@@ -70,6 +70,12 @@ web/
 
 Production run (no Docker): after `pnpm build`, deploy `apps/<app>/.next/standalone` and start it with `node apps/<app>/server.js` (environment: `PORT`, `HOSTNAME`). Static assets are already copied in by the `postbuild` step. `/api/health` answers `{"status":"ok"}` for health checks.
 
+### Design (Subframe)
+
+- Project **SACCO Core** — projectId `366eb3f00057` — https://app.subframe.com/366eb3f00057
+- Its theme was imported from `web/packages/ui/src/styles/globals.css` (36 colour tokens in light and dark, radius 8px, type scale caption/body/heading-1…3/figure). When a token changes in code, change it in Subframe too.
+- The pinned design document "SACCO design rules" holds the visual direction, anti-goals and the known gaps (Noto Sans Ethiopic is not uploaded to Subframe; tabular figures and Amharic line height are code-only).
+
 ## 4. Backend (.NET)
 
 Not created yet: the .NET solution follows once the build environment can reach the .NET SDK and NuGet (see the Phase 0 notes in [06 Implementation Plan](06-implementation-plan.md)). `global.json` and `Directory.Build.props` are already in place (nullable on, warnings as errors, analyzers).
