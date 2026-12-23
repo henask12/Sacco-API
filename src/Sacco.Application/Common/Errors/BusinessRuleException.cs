@@ -21,9 +21,9 @@ public sealed class BusinessRuleException : AppException
     {
     }
 
-    /// <summary>Not for use; analyzers require it.</summary>
+    /// <summary>A 422 caused by another exception; <paramref name="message"/> stays out of the response.</summary>
     public BusinessRuleException(string message, Exception innerException)
-        : base(message, innerException)
+        : base("BUSINESS_RULE", "A business rule was broken", 422, message, innerException)
     {
     }
 }

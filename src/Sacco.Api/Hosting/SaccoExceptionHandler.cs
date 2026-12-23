@@ -7,8 +7,9 @@ using Sacco.Application.Common.Errors;
 namespace Sacco.Api.Hosting;
 
 /// <summary>
-/// Turns exceptions into ProblemDetails. Known failures (<see cref="AppException"/>) keep their code and are logged at
-/// Information; anything else is a 500 INTERNAL_ERROR with no exception text in the body, logged here once at Error.
+/// Turns exceptions into ProblemDetails. Known refusals (<see cref="AppException"/> below 500) keep their code and are
+/// logged at Information; anything else — a coded 5xx included — is a 500 INTERNAL_ERROR with no exception text in the
+/// body, logged here once at Error.
 /// </summary>
 public sealed partial class SaccoExceptionHandler(IProblemDetailsService problemDetails, ILogger<SaccoExceptionHandler> logger) : IExceptionHandler
 {
@@ -26,7 +27,7 @@ public sealed partial class SaccoExceptionHandler(IProblemDetailsService problem
                 Fill(problem, validation.Code, validation.Title, validation.Status);
                 LogKnown(logger, validation.Code, validation.Status);
                 break;
-            case AppException known:
+            case AppException known when known.Status < StatusCodes.Status500InternalServerError:
                 problem = Fill(new ProblemDetails(), known.Code, known.Title, known.Status);
                 LogKnown(logger, known.Code, known.Status);
                 break;

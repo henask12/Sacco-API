@@ -9,11 +9,12 @@ using Sacco.Application.Common.Errors;
 namespace Sacco.Api.Http;
 
 /// <summary>
-/// Idempotency-Key for creating requests (docs/13 §8). Registered on the staff and member surfaces between the tenant
-/// check and the request transaction, and switched on per endpoint with <see cref="IdempotencyEndpoints.RequireIdempotency{TBuilder}"/>.
-/// The first request claims the key, runs, and its answer (any status below 500, refusals included) is stored after the
-/// business transaction has committed; a repeat with the same method, path and body gets that answer again with
-/// <c>Idempotency-Replayed: true</c>. A 5xx releases the key so a retry can run.
+/// Idempotency-Key for creating requests (docs/13 §8). Runs on the staff and member surfaces inside the request
+/// transaction, and is switched on per endpoint with <see cref="IdempotencyEndpoints.RequireIdempotency{TBuilder}"/>.
+/// The claim, the work and the answer commit together: a crash, a failed commit or a 5xx leaves the key free and nothing
+/// done. A refusal (any 4xx, thrown or returned) undoes its work but keeps its answer. A repeat from the same caller with
+/// the same method, target and body gets the first answer with <c>Idempotency-Replayed: true</c>; one that arrives while
+/// the first is running waits up to 2 seconds for it, then gets 409 IDEMPOTENCY_IN_PROGRESS.
 /// </summary>
 public sealed partial class IdempotencyFilter : IEndpointFilter
 {
@@ -47,8 +48,13 @@ public sealed partial class IdempotencyFilter : IEndpointFilter
 
         var key = keys[0]!;
         var store = http.RequestServices.GetRequiredService<IIdempotencyStore>();
-        var request = new IdempotencyRequest(key, http.Request.Method, http.Request.Path.Value ?? "/", await HashBodyAsync(http.Request, http.RequestAborted).ConfigureAwait(false));
-        var claim = await store.BeginAsync(request, http.RequestAborted).ConfigureAwait(false);
+        var request = new IdempotencyRequest(
+            key,
+            CallerIdentity.SubjectOf(http.User) ?? string.Empty,
+            http.Request.Method,
+            http.Request.Path.Value + http.Request.QueryString.Value,
+            await HashBodyAsync(http.Request, http.RequestAborted).ConfigureAwait(false));
+        var claim = await store.ClaimAsync(request, http.RequestAborted).ConfigureAwait(false);
         switch (claim.Outcome)
         {
             case IdempotencyOutcome.Reused:
@@ -56,64 +62,69 @@ public sealed partial class IdempotencyFilter : IEndpointFilter
             case IdempotencyOutcome.InProgress:
                 throw new AppException("IDEMPOTENCY_IN_PROGRESS", "A request with this Idempotency-Key is still running; retry shortly", StatusCodes.Status409Conflict);
             case IdempotencyOutcome.Completed:
-                return new StoredResult(claim.Response!, replayed: true);
+                return new StoredResult(claim.Response!, replayed: true, commit: false);
         }
 
-        StoredResponse answer;
-        try
-        {
-            answer = await RunAndCaptureAsync(context, next).ConfigureAwait(false);
-        }
-        catch
-        {
-            await store.AbandonAsync(key, CancellationToken.None).ConfigureAwait(false);
-            throw;
-        }
-
-        // Not cancellable: the work has committed, so its answer must be kept even if the client has gone.
+        // An unexpected exception leaves here: the request transaction rolls back the claim and the work together.
+        var answer = await RunAndRenderAsync(context, next).ConfigureAwait(false);
         if (answer.StatusCode >= StatusCodes.Status500InternalServerError)
         {
-            await store.AbandonAsync(key, CancellationToken.None).ConfigureAwait(false);
-        }
-        else
-        {
-            await store.CompleteAsync(key, answer, CancellationToken.None).ConfigureAwait(false);
+            return new StoredResult(answer, replayed: false, commit: false);
         }
 
-        return new StoredResult(answer, replayed: false);
+        // Not cancellable from here: the answer is kept with the work, even when the client has gone.
+        if (answer.StatusCode >= StatusCodes.Status400BadRequest)
+        {
+            await store.DiscardWorkAsync(CancellationToken.None).ConfigureAwait(false);
+        }
+
+        await store.SaveAnswerAsync(key, answer, CancellationToken.None).ConfigureAwait(false);
+        return new StoredResult(answer, replayed: false, commit: true);
     }
 
-    // Runs the rest of the pipeline (the request transaction commits or rolls back inside it) and renders its answer into a
-    // buffer. A refusal (AppException below 500) is rendered exactly as the exception handler would, so it can be stored.
-    private static async Task<StoredResponse> RunAndCaptureAsync(EndpointFilterInvocationContext context, EndpointFilterDelegate next)
+    // Runs the handler and renders its answer into a buffer, ignoring client cancellation so the stored answer is complete.
+    // A thrown refusal (AppException below 500) is rendered exactly as the exception handler would.
+    private static async Task<StoredResponse> RunAndRenderAsync(EndpointFilterInvocationContext context, EndpointFilterDelegate next)
     {
         var http = context.HttpContext;
         var original = http.Response.Body;
+        var aborted = http.RequestAborted;
         using var buffer = new MemoryStream();
         http.Response.Body = buffer;
         try
         {
+            object? result;
             try
             {
-                var result = await next(context).ConfigureAwait(false);
-                await AsResult(result).ExecuteAsync(http).ConfigureAwait(false);
+                result = await next(context).ConfigureAwait(false);
             }
             catch (AppException refusal) when (refusal.Status < StatusCodes.Status500InternalServerError)
             {
+                http.RequestAborted = CancellationToken.None;
                 foreach (var handler in http.RequestServices.GetServices<IExceptionHandler>())
                 {
-                    if (await handler.TryHandleAsync(http, refusal, http.RequestAborted).ConfigureAwait(false))
+                    if (await handler.TryHandleAsync(http, refusal, CancellationToken.None).ConfigureAwait(false))
                     {
                         break;
                     }
                 }
+
+                return Capture(http, buffer);
             }
+
+            http.RequestAborted = CancellationToken.None;
+            await AsResult(result).ExecuteAsync(http).ConfigureAwait(false);
+            return Capture(http, buffer);
         }
         finally
         {
             http.Response.Body = original;
+            http.RequestAborted = aborted;
         }
+    }
 
+    private static StoredResponse Capture(HttpContext http, MemoryStream buffer)
+    {
         var headers = ReplayedHeaders
             .Where(name => http.Response.Headers.ContainsKey(name))
             .ToDictionary(name => name, name => http.Response.Headers[name].ToString(), StringComparer.OrdinalIgnoreCase);
@@ -144,8 +155,10 @@ public sealed partial class IdempotencyFilter : IEndpointFilter
     [GeneratedRegex(@"^[\x21-\x7E]{1,100}$")]
     private static partial Regex UsableKey();
 
-    private sealed class StoredResult(StoredResponse response, bool replayed) : IResult
+    private sealed class StoredResult(StoredResponse response, bool replayed, bool commit) : IResult, ITransactionOutcome
     {
+        public bool Commit => commit;
+
         public async Task ExecuteAsync(HttpContext httpContext)
         {
             var http = httpContext.Response;
@@ -173,6 +186,12 @@ public sealed partial class IdempotencyFilter : IEndpointFilter
             }
         }
     }
+}
+
+/// <summary>A filter's verdict on the request transaction: commit or roll back.</summary>
+internal interface ITransactionOutcome
+{
+    bool Commit { get; }
 }
 
 /// <summary>Endpoint metadata: this endpoint requires an Idempotency-Key.</summary>

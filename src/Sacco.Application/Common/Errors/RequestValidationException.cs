@@ -24,9 +24,9 @@ public sealed class RequestValidationException : AppException
         _ = message;
     }
 
-    /// <summary>Not for use; analyzers require it.</summary>
+    /// <summary>A 400 caused by another exception; <paramref name="message"/> stays out of the response.</summary>
     public RequestValidationException(string message, Exception innerException)
-        : base(message, innerException)
+        : base("VALIDATION_FAILED", "The request is not valid", 400, message, innerException)
     {
         Errors = new Dictionary<string, string[]>();
     }

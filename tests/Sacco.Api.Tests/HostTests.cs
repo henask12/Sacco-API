@@ -64,6 +64,47 @@ public partial class HostTests(ApiFactory api)
         problem.RootElement.GetProperty("errors").GetProperty("name")[0].GetString().ShouldBe("Required");
     }
 
+    [Fact]
+    public async Task a_returned_refusal_rolls_back_without_idempotency()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        using var client = api.ClientFor("staff-1", api.TenantA);
+        var code = ETagTests.NewCode();
+
+        using var response = await client.PostAsJsonAsync("/api/v1/test/branches/plain-refusal-after-save", new CreateBranch(code, "x", "x"), ct);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.UnprocessableEntity);
+        (await client.GetFromJsonAsync<List<string>>("/api/v1/test/branches", ct)).ShouldNotBeNull().ShouldNotContain(code);
+    }
+
+    [Fact]
+    public async Task a_coded_error_with_a_5xx_status_is_an_unexpected_error()
+    {
+        using var client = api.ClientFor("staff-1", api.TenantA);
+        var correlation = $"coded-{Guid.NewGuid():N}";
+        client.DefaultRequestHeaders.Add(CorrelationHeader, correlation);
+
+        using var response = await client.GetAsync("/api/v1/test/coded-500", TestContext.Current.CancellationToken);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.InternalServerError);
+        using var problem = await Problem(response);
+        problem.RootElement.GetProperty("code").GetString().ShouldBe("INTERNAL_ERROR");
+        problem.RootElement.GetRawText().ShouldNotContain("10.0.0.5");
+        api.Logs.ForCorrelation(correlation).Count(e => e.Level >= LogEventLevel.Error).ShouldBe(1);
+    }
+
+    [Fact]
+    public async Task a_not_found_built_with_an_inner_exception_stays_404_and_quiet()
+    {
+        using var client = api.ClientFor("staff-1", api.TenantA);
+        using var response = await client.GetAsync("/api/v1/test/not-found-with-inner", TestContext.Current.CancellationToken);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.NotFound);
+        using var problem = await Problem(response);
+        problem.RootElement.GetProperty("code").GetString().ShouldBe("NOT_FOUND");
+        problem.RootElement.GetRawText().ShouldNotContain("0911223344");
+    }
+
     [Theory]
     [InlineData("abc-123", "abc-123")]
     [InlineData("bad id!", null)]

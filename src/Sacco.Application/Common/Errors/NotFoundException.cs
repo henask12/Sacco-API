@@ -9,9 +9,9 @@ public sealed class NotFoundException : AppException
     {
     }
 
-    /// <summary>Not for use; analyzers require it.</summary>
+    /// <summary>A 404 caused by another exception; <paramref name="message"/> stays out of the response.</summary>
     public NotFoundException(string message, Exception innerException)
-        : base(message, innerException)
+        : base("NOT_FOUND", "The resource was not found", 404, message, innerException)
     {
     }
 }

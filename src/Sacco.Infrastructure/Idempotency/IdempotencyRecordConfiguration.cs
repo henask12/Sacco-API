@@ -13,8 +13,9 @@ internal sealed class IdempotencyRecordConfiguration : IEntityTypeConfiguration<
         builder.HasKey(r => r.Id);
         builder.Property(r => r.Id).ValueGeneratedNever();
         builder.Property(r => r.Key).HasMaxLength(100).IsRequired();
+        builder.Property(r => r.Subject).HasMaxLength(200).IsRequired();
         builder.Property(r => r.Method).HasMaxLength(10).IsRequired();
-        builder.Property(r => r.Path).IsRequired();
+        builder.Property(r => r.Target).IsRequired();
         builder.Property(r => r.RequestHash).HasMaxLength(64).IsFixedLength().IsRequired();
         builder.Property(r => r.ContentType).HasMaxLength(200);
         builder.Property(r => r.ResponseHeaders).HasColumnType("jsonb");

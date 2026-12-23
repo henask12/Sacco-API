@@ -17,6 +17,20 @@ public class AppException : Exception
         Status = status;
     }
 
+    /// <summary>
+    /// For subclasses: a coded failure whose <paramref name="message"/> (for logs) differs from its client-facing
+    /// <paramref name="title"/>, with the exception that caused it.
+    /// </summary>
+    protected AppException(string code, string title, int status, string? message, Exception? innerException)
+        : base(message ?? title, innerException)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(code);
+        ArgumentException.ThrowIfNullOrWhiteSpace(title);
+        Code = code;
+        Title = title;
+        Status = status;
+    }
+
     /// <summary>Creates the exception (serialization and analyzers); prefer the coded constructor.</summary>
     public AppException()
         : this("INTERNAL_ERROR", "An unexpected error occurred", 500)
@@ -41,7 +55,7 @@ public class AppException : Exception
     /// <summary>Stable machine code clients branch on, e.g. SAV_INSUFFICIENT_AVAILABLE_BALANCE.</summary>
     public string Code { get; }
 
-    /// <summary>Short human title (English in Phase 0; localized later).</summary>
+    /// <summary>Short human title sent to the client (English in Phase 0; localized later). Never personal data.</summary>
     public string Title { get; }
 
     /// <summary>HTTP status, per docs/13 §7.</summary>

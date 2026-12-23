@@ -6,7 +6,7 @@ A multi-tenant core system for Savings and Credit Cooperatives in Ethiopia: memb
 
 **Stack:** ASP.NET Core Web API (.NET 10 LTS) · PostgreSQL · **our own IAM** (OAuth 2.0 / OpenID Connect, FAPI 2.0 profile) · Next.js apps (staff + portal) with Tailwind CSS v4 and shadcn/ui · Vite tooling (Vitest, Storybook) · `decimal` money · shared-database multi-tenancy with row-level security · no Docker.
 
-**Status:** Phase 0 (Foundations) done for the backend: tenant-safe data access (EF filter and forced row-level security), the API host (errors, logging, health, one OpenAPI document per surface, ETags, idempotency, rate limiting) and the worker host, with 71 tests. Next: Phase 1A, our own sign-in (IAM). The frontend (staff app Modules 0 and 1a, working on sample data) lives in **[Sacco-UI](https://github.com/henask12/Sacco-UI)**. See [Developer Setup](docs/16-developer-setup.md).
+**Status:** Phase 0 (Foundations) done for the backend: tenant-safe data access (EF filter and forced row-level security), the API host (errors, logging, health, one OpenAPI document per surface, ETags, idempotency, rate limiting) and the worker host, with 83 tests. Next: Phase 1A, our own sign-in (IAM). The frontend (staff app Modules 0 and 1a, working on sample data) lives in **[Sacco-UI](https://github.com/henask12/Sacco-UI)**. See [Developer Setup](docs/16-developer-setup.md).
 
 **Repositories:** this one (backend, database, product docs) and [Sacco-UI](https://github.com/henask12/Sacco-UI) (Next.js apps). Branching: `main` plus one `feature/<name>` branch per feature, merged back with `--no-ff` after review.
 

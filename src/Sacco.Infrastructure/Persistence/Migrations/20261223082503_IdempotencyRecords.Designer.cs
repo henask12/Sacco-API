@@ -12,7 +12,7 @@ using Sacco.Infrastructure.Persistence;
 namespace Sacco.Infrastructure.Persistence.Migrations
 {
     [DbContext(typeof(SaccoDbContext))]
-    [Migration("20261223075353_IdempotencyRecords")]
+    [Migration("20261223082503_IdempotencyRecords")]
     partial class IdempotencyRecords
     {
         /// <inheritdoc />
@@ -156,11 +156,6 @@ namespace Sacco.Infrastructure.Persistence.Migrations
                         .HasColumnType("character varying(10)")
                         .HasColumnName("method");
 
-                    b.Property<string>("Path")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("path");
-
                     b.Property<string>("RequestHash")
                         .IsRequired()
                         .HasMaxLength(64)
@@ -179,6 +174,17 @@ namespace Sacco.Infrastructure.Persistence.Migrations
                     b.Property<int?>("StatusCode")
                         .HasColumnType("integer")
                         .HasColumnName("status_code");
+
+                    b.Property<string>("Subject")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("subject");
+
+                    b.Property<string>("Target")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("target");
 
                     b.Property<Guid>("TenantId")
                         .HasColumnType("uuid")

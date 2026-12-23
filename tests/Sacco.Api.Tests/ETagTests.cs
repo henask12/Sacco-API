@@ -31,6 +31,34 @@ public class ETagTests(ApiFactory api)
     }
 
     [Fact]
+    public async Task a_large_response_is_streamed_without_a_hash_etag()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        using var client = api.ClientFor("staff-1", api.TenantA);
+
+        using var response = await client.GetAsync("/api/v1/test/huge", ct);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        response.Headers.ETag.ShouldBeNull();
+        (await response.Content.ReadFromJsonAsync<List<string>>(ct)).ShouldNotBeNull().Count.ShouldBe(6000);
+    }
+
+    [Fact]
+    public async Task a_version_etag_answers_304_without_a_body()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        using var client = api.ClientFor("staff-1", api.TenantA);
+        var created = await Create(client, ct);
+
+        using var request = new HttpRequestMessage(HttpMethod.Get, $"/api/v1/test/branches/{created.Id}");
+        request.Headers.TryAddWithoutValidation("If-None-Match", "W/\"1\"");
+        using var response = await client.SendAsync(request, ct);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.NotModified);
+        (await response.Content.ReadAsByteArrayAsync(ct)).ShouldBeEmpty();
+    }
+
+    [Fact]
     public async Task update_needs_a_matching_if_match()
     {
         var ct = TestContext.Current.CancellationToken;

@@ -49,8 +49,8 @@ public static class Surfaces
     {
         group.RequireAuthorization();
         group.AddEndpointFilter<RequireTenantFilter>();
-        group.AddEndpointFilter<IdempotencyFilter>(); // outside the transaction: answers are stored only after commit
         group.AddEndpointFilter<TransactionPerRequestFilter>();
+        group.AddEndpointFilter<IdempotencyFilter>(); // inside the transaction: claim, work and answer commit together
         return group;
     }
 }
@@ -76,14 +76,25 @@ internal sealed class RequireTenantFilter : IEndpointFilter
 
 /// <summary>
 /// Runs the handler inside one unit of work (docs/04 §4.1: every request, reads included). Commits when the handler
-/// returns; any exception rolls back. Handlers must materialize their results — a lazy query would run after commit
-/// and see nothing (fail-safe).
+/// returns a success; rolls back on any exception and on a returned error (status 400 or above), so a refusal never keeps
+/// its changes. The idempotency filter decides for its own answers. Handlers must materialize their results — a lazy
+/// query would run after commit and see nothing (fail-safe).
 /// </summary>
 internal sealed class TransactionPerRequestFilter : IEndpointFilter
 {
     public async ValueTask<object?> InvokeAsync(EndpointFilterInvocationContext context, EndpointFilterDelegate next)
     {
         var unitOfWork = context.HttpContext.RequestServices.GetRequiredService<IUnitOfWork>();
-        return await unitOfWork.ExecuteAsync(async _ => await next(context).ConfigureAwait(false), context.HttpContext.RequestAborted).ConfigureAwait(false);
+        return await unitOfWork.ExecuteAsync(
+            async _ => await next(context).ConfigureAwait(false),
+            ShouldCommit,
+            context.HttpContext.RequestAborted).ConfigureAwait(false);
     }
+
+    internal static bool ShouldCommit(object? result) => result switch
+    {
+        ITransactionOutcome outcome => outcome.Commit,
+        IStatusCodeHttpResult { StatusCode: >= StatusCodes.Status400BadRequest } => false,
+        _ => true,
+    };
 }

@@ -18,16 +18,19 @@ public sealed class IdempotencyRecord : ITenantOwned
     /// <summary>The client's Idempotency-Key, unique per tenant.</summary>
     public string Key { get; private set; } = string.Empty;
 
+    /// <summary>Token subject of the caller who claimed the key; another caller can never replay its answer.</summary>
+    public string Subject { get; private set; } = string.Empty;
+
     /// <summary>HTTP method of the first request.</summary>
     public string Method { get; private set; } = string.Empty;
 
-    /// <summary>Path of the first request.</summary>
-    public string Path { get; private set; } = string.Empty;
+    /// <summary>Path and query of the first request.</summary>
+    public string Target { get; private set; } = string.Empty;
 
     /// <summary>SHA-256 (hex) of the first request's body.</summary>
     public string RequestHash { get; private set; } = string.Empty;
 
-    /// <summary>Status of the stored answer; null while in progress.</summary>
+    /// <summary>Status of the stored answer; null only inside the claiming transaction.</summary>
     public int? StatusCode { get; private set; }
 
     /// <summary>Content type of the stored answer.</summary>

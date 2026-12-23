@@ -1,8 +1,8 @@
 using System.Globalization;
-using System.Security.Claims;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
+using Sacco.Api.Http;
 
 namespace Sacco.Api.Hosting;
 
@@ -47,10 +47,9 @@ public static class RateLimitingSetup
     public static string PartitionKey(HttpContext context)
     {
         ArgumentNullException.ThrowIfNull(context);
-        var subject = context.User.Identity?.IsAuthenticated == true
-            ? context.User.FindFirst("sub")?.Value ?? context.User.FindFirst(ClaimTypes.NameIdentifier)?.Value
-            : null;
-        return subject is { Length: > 0 } ? $"user:{subject}" : $"ip:{context.Connection.RemoteIpAddress?.ToString() ?? "unknown"}";
+        return CallerIdentity.SubjectOf(context.User) is { } subject
+            ? $"user:{subject}"
+            : $"ip:{context.Connection.RemoteIpAddress?.ToString() ?? "unknown"}";
     }
 
     private static async ValueTask OnRejectedAsync(OnRejectedContext context, CancellationToken cancellationToken)

@@ -1,3 +1,5 @@
+using System.Collections.Concurrent;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
@@ -57,8 +59,60 @@ public sealed class TestEndpoints : IEndpointModule
             await db.SaveChangesAsync(ct);
             return string.IsNullOrEmpty(body.Code) ? "unreachable" : throw new BusinessRuleException("TEST_REFUSED", "Refused after saving");
         }).RequireIdempotency();
+        staff.MapPost("/test/branches/abort-after-save", async (CreateBranch body, SaccoDbContext db, HttpContext http, CancellationToken ct) =>
+        {
+            var branch = await Save(db, body, ct);
+            if (AbortedOnce.TryAdd(body.Code, true))
+            {
+                http.Abort(); // the client is gone after the work is done
+            }
+
+            return TypedResults.Created($"/api/v1/test/branches/{branch.Id}", BranchView.Of(branch));
+        }).RequireIdempotency();
+        staff.MapPost("/test/branches/fail-to-render", async (CreateBranch body, SaccoDbContext db, CancellationToken ct) =>
+        {
+            await Save(db, body, ct);
+            return new ThrowingResult();
+        }).RequireIdempotency();
+        staff.MapPost("/test/branches/returned-refusal-after-save", async (CreateBranch body, SaccoDbContext db, CancellationToken ct) =>
+        {
+            await Save(db, body, ct);
+            return TypedResults.Problem(statusCode: 422, title: "Refused after saving", extensions: new Dictionary<string, object?> { ["code"] = "TEST_REFUSED" });
+        }).RequireIdempotency();
+        staff.MapPost("/test/branches/plain-refusal-after-save", async (CreateBranch body, SaccoDbContext db, CancellationToken ct) =>
+        {
+            await Save(db, body, ct);
+            return TypedResults.Problem(statusCode: 422, title: "Refused after saving", extensions: new Dictionary<string, object?> { ["code"] = "TEST_REFUSED" });
+        });
+        staff.MapPost("/test/branches/gated", async (CreateBranch body, SaccoDbContext db, CancellationToken ct) =>
+        {
+            var branch = await Save(db, body, ct);
+            var gate = Gates.GetOrAdd(body.Code, _ => new Gate());
+            gate.Arrived.TrySetResult();
+            await gate.Release.Task.WaitAsync(TimeSpan.FromSeconds(20), ct);
+            return TypedResults.Created($"/api/v1/test/branches/{branch.Id}", BranchView.Of(branch));
+        }).RequireIdempotency();
+        staff.MapPost("/test/whoami", (HttpContext http, string? mode) =>
+            new { who = http.User.FindFirstValue("sub"), mode }).RequireIdempotency();
+        staff.MapGet("/test/huge", () => Enumerable.Range(0, 6000).Select(i => $"row-{i:D6}-{new string('x', 48)}").ToList());
+        staff.MapGet("/test/coded-500", string () => throw new AppException("DB_DOWN", "Connection to 10.0.0.5 failed", 503));
+        staff.MapGet("/test/not-found-with-inner", string () => throw new NotFoundException("Member 0911223344 not found", new InvalidOperationException()));
         member.MapGet("/test/profile", () => "me");
         platform.MapGet("/test/tenants", () => "tenants");
+    }
+
+    /// <summary>Codes whose first request was aborted after its work.</summary>
+    public static readonly ConcurrentDictionary<string, bool> AbortedOnce = new(StringComparer.Ordinal);
+
+    /// <summary>Gates that hold /test/branches/gated until a test releases them.</summary>
+    public static readonly ConcurrentDictionary<string, Gate> Gates = new(StringComparer.Ordinal);
+
+    private static async Task<Branch> Save(SaccoDbContext db, CreateBranch body, CancellationToken ct)
+    {
+        var branch = Branch.Create(body.Code, body.NameEn, body.NameAm);
+        db.Branches.Add(branch);
+        await db.SaveChangesAsync(ct);
+        return branch;
     }
 
     public void MapUngrouped(IEndpointRouteBuilder root) => root.MapGet("/api/v1/test/ungrouped", () => "ungrouped");
@@ -77,4 +131,18 @@ public sealed record RenameBranch(string NameEn, string NameAm);
 public sealed record BranchView(Guid Id, string Code, string NameEn, long Version)
 {
     public static BranchView Of(Branch branch) => new(branch.Id, branch.Code, branch.NameEn, branch.Version);
+}
+
+/// <summary>Lets a test hold a request inside its handler.</summary>
+public sealed class Gate
+{
+    public TaskCompletionSource Arrived { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+    public TaskCompletionSource Release { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+}
+
+/// <summary>A result that fails while it is being written.</summary>
+public sealed class ThrowingResult : IResult
+{
+    public Task ExecuteAsync(HttpContext httpContext) => throw new InvalidOperationException("writing the answer failed");
 }
