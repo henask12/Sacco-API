@@ -10,6 +10,7 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Sacco.Architecture.Tests/Sacco.Architecture.Tests.csproj" />
+    <Project Path="tests/Sacco.Database.Tests/Sacco.Database.Tests.csproj" />
     <Project Path="tests/Sacco.Domain.Tests/Sacco.Domain.Tests.csproj" />
   </Folder>
 </Solution>
