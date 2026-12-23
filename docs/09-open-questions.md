@@ -19,7 +19,7 @@ Answer these before or during the phase shown. When a question is answered, reco
 | Q26 | Portal URL? | **Subdomain per SACCO** (`{sacco}.<portal-domain>`). | Wildcard DNS and TLS certificate (ADR-016) |
 | Q27 | Mobile app? | **Flutter, later** — built when SACCO customers ask for it. | ADR-019; Member API stays mobile-ready |
 | Q19 | Commercial model? | **One-off licence / set-up fee, or not decided yet.** No billing features in Release 1; invoicing happens outside the system. | ADR-020; usage per tenant is already tracked, so billing can be added later |
-| Q28 | shadcn primitives and branding? | **Base UI**; SACCOs **can** set their own logo and primary colour. | ADR-015, [14 Frontend](14-frontend.md) |
+| Q28 | shadcn primitives and branding? | **Base UI**; SACCOs **can** set their own logo and primary colour. | ADR-015, [14 Frontend](https://github.com/henask12/Sacco-UI/blob/main/docs/14-frontend.md) |
 
 ## Still open — regulator, lawyer, auditor, tax adviser
 

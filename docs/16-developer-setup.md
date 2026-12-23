@@ -11,7 +11,7 @@ Everything runs natively on Windows or Linux. Versions are pinned so every machi
 |---|---|---|
 | .NET SDK | 10.0 (feature band ≥ 100) | Pinned in `global.json` |
 | Node.js | 22 LTS (≥ 22.12) | Pinned in `.nvmrc` |
-| pnpm | 10.28 | `corepack enable` (or `npm i -g pnpm@10.28.0`); pinned in `web/package.json` |
+| pnpm | 10.28 | `corepack enable` (or `npm i -g pnpm@10.28.0`); pinned in Sacco-UI `package.json` (frontend only) |
 | PostgreSQL | **18** (pinned; CI also tests 19) | Include the command-line tools (`psql`) and add them to PATH |
 | Git | any recent | |
 | Chrome or Chromium | any recent | For end-to-end tests (`PW_CHANNEL=chrome`) or run `pnpm exec playwright install chromium` |
@@ -40,54 +40,9 @@ What the database enforces (`db/setup/01-database-security.sql`):
 - `sacco.make_append_only(table)` — blocks `UPDATE`/`DELETE` for journals, audit and security events.
 - `sacco.current_tenant_id()` — reads `app.tenant_id`; returns `NULL` when unset, so nothing is visible (fail closed).
 
-## 3. Frontend (`web/`)
+## 3. Frontend
 
-```bash
-cd web
-pnpm install
-pnpm dev                     # staff app on http://localhost:3000, portal on http://localhost:3001
-NEXT_PUBLIC_API_MODE=mock pnpm --filter @sacco/staff dev   # staff app on sample data (no API needed)
-pnpm lint
-pnpm typecheck
-pnpm test                    # Vitest (money, calendar, components)
-pnpm build                   # production builds (standalone, with assets copied)
-pnpm storybook               # component workshop on http://localhost:6006
-pnpm e2e                     # Playwright: smoke tests on the production builds (run pnpm build first)
-                             # and screen tests on the staff app in sample-data mode (started automatically)
-pnpm generate:api            # regenerate API clients (set SACCO_API_URL once the .NET API runs)
-```
-
-Layout:
-
-```
-web/
-├─ apps/staff        Next.js back office (default English)
-├─ apps/portal       Next.js member portal (default Amharic, mobile-first)
-├─ packages/config   TypeScript and ESLint configs
-├─ packages/lib      money (decimal.js) and Ethiopian calendar — no Next.js imports
-├─ packages/ui       Tailwind v4 theme, SACCO components (MoneyText, DateText), Storybook
-├─ packages/api-client  typed clients generated from the OpenAPI specs (specs/*.json are binding contracts)
-├─ packages/mocks    sample data: Mock Service Worker handlers for the contracts (development only)
-└─ e2e/              Playwright tests
-```
-
-### Sample-data mode (until the .NET API exists)
-
-- Start the staff app with `NEXT_PUBLIC_API_MODE=mock`. The server answers its own API calls from `packages/mocks` (deterministic Ethiopian sample data) and a yellow "Sample data" banner shows on every page.
-- Open http://localhost:3000 — you are sent to **Development sign-in** (`/en/dev/sign-in`). Pick a role (Teller / Cashier, Manager, Auditor, …, or "No module access") to see the screens with that role's permissions. Choose again at any time to switch roles.
-- The sign-in page and the sample data exist only in this mode. A normal build swaps `@sacco/mocks` for an empty stub (`apps/staff/lib/no-sample-data.ts`); `node scripts/check-no-sample-data.mjs apps/staff/.next` proves it (CI runs it). A production build made with `NEXT_PUBLIC_API_MODE=mock` refuses to start.
-- Routes the sample data doesn't cover yet answer `404 MOCK_ROUTE_NOT_IMPLEMENTED`.
-- **Each browser has its own copy of the sample data.** Sign-in sets a `sacco_dev_sandbox` cookie; changes you make (settings, branches, approvals) live in that copy until the server restarts. Signing out keeps the cookie, so your changes survive a role switch. Use a private window, or clear the cookie, for fresh data. The server keeps at most 100 copies and drops the least recently used.
-- **Trying maker-checker.** Changes to settings wait for a second person. Sign in as **Tenant Admin**, change something and submit it; then sign in again as **Manager** (same browser) and approve or return it in **Approvals** (the count in the top bar links there). The Tenant Admin can't approve their own change, and the Manager can't edit settings.
-- **After editing code, restart the dev server** if pages start failing with `fetch failed … sacco-mock.local`: a hot reload can drop the sample-data hook (known issue, builds and tests are not affected).
-
-Production run (no Docker): after `pnpm build`, deploy `apps/<app>/.next/standalone` and start it with `node apps/<app>/server.js` (environment: `PORT`, `HOSTNAME`). Static assets are already copied in by the `postbuild` step. `/api/health` answers `{"status":"ok"}` for health checks.
-
-### Design (Subframe)
-
-- Project **SACCO Core** — projectId `366eb3f00057` — https://app.subframe.com/366eb3f00057
-- Its theme was imported from `web/packages/ui/src/styles/globals.css` (36 colour tokens in light and dark, radius 8px, type scale caption/body/heading-1…3/figure). When a token changes in code, change it in Subframe too.
-- The pinned design document "SACCO design rules" holds the visual direction, anti-goals and the known gaps (Noto Sans Ethiopic is not uploaded to Subframe; tabular figures and Amharic line height are code-only).
+The Next.js apps (staff back office and member portal) live in the **[Sacco-UI](https://github.com/henask12/Sacco-UI)** repository. Its README has the install steps, commands, sample-data mode (development sign-in, sandbox per browser, trying maker-checker) and the Subframe design project.
 
 ## 4. Backend (.NET)
 
