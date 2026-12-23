@@ -9,6 +9,7 @@
     <Project Path="src/Sacco.Worker/Sacco.Worker.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Sacco.Api.Tests/Sacco.Api.Tests.csproj" />
     <Project Path="tests/Sacco.Architecture.Tests/Sacco.Architecture.Tests.csproj" />
     <Project Path="tests/Sacco.Database.Tests/Sacco.Database.Tests.csproj" />
     <Project Path="tests/Sacco.Domain.Tests/Sacco.Domain.Tests.csproj" />

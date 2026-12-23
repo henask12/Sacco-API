@@ -3,6 +3,7 @@
     <ProjectReference Include="..\..\src\Sacco.Infrastructure\Sacco.Infrastructure.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="..\Shared\TestDatabase.cs" Link="Shared\TestDatabase.cs" />
     <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

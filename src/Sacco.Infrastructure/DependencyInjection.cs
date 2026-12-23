@@ -14,7 +14,19 @@ public static class DependencyInjection
     public static IServiceCollection AddSaccoPersistence(this IServiceCollection services, string appConnectionString)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(appConnectionString);
-        services.AddSingleton(_ => NpgsqlDataSource.Create(appConnectionString));
+        return services.AddSaccoPersistence(_ => appConnectionString);
+    }
+
+    /// <summary>
+    /// As above, with the connection string read when the data source is first needed — so the host can be built
+    /// (tests, OpenAPI generation) before configuration is complete. A missing value fails on first use and in /health/ready.
+    /// </summary>
+    public static IServiceCollection AddSaccoPersistence(this IServiceCollection services, Func<IServiceProvider, string?> appConnectionString)
+    {
+        ArgumentNullException.ThrowIfNull(appConnectionString);
+        services.AddSingleton(sp => NpgsqlDataSource.Create(appConnectionString(sp) is { Length: > 0 } connectionString
+            ? connectionString
+            : throw new InvalidOperationException("The sacco_app connection string (ConnectionStrings:SaccoApp) is not set.")));
         services.AddScoped<TenantContext>();
         services.AddScoped<ITenantContext>(sp => sp.GetRequiredService<TenantContext>());
         services.AddScoped<TenantStampingInterceptor>();

@@ -1,5 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <ItemGroup>
+    <PackageReference Include="Serilog.AspNetCore" />
+    <PackageReference Include="Serilog.Formatting.Compact" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\Sacco.Application\Sacco.Application.csproj" />
     <ProjectReference Include="..\Sacco.Infrastructure\Sacco.Infrastructure.csproj" />
     <ProjectReference Include="..\Sacco.Iam.Validation\Sacco.Iam.Validation.csproj" />
