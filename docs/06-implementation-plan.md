@@ -41,7 +41,7 @@ Team: **one full-stack developer working with Claude Code** (Q21). Durations are
 
 **Progress (2026-12-22):**
 - Done and verified: repository settings (`global.json`, `Directory.Build.props`, `.editorconfig`), PostgreSQL setup scripts with RLS and append-only helpers (isolation test passes, and fails when RLS is removed), Ethiopian calendar fixture (672 cases), frontend monorepo (staff + portal apps, Tailwind v4 theme, Ethiopic fonts, `en`/`am`), money and calendar libraries (702 tests), SACCO components, Storybook, Playwright smoke tests (7 passing), CI workflow.
-- Waiting: the .NET solution, which needs the build environment to reach the .NET SDK and NuGet; shadcn components (needs `ui.shadcn.com`).
+- Since done: the .NET solution (see "Backend Phase 0" below) and the shadcn components.
 
 **Frontend Module 0 — design system and staff shell (2026-12-22)** — plan `docs/superpowers/plans/2026-12-22-module-0-design-system-and-shell.md` in [Sacco-UI](https://github.com/henask12/Sacco-UI):
 - Done: Subframe project "SACCO Core" (theme = our tokens, design rules, component sheet, shell, page patterns; approved by the owner on 2026-12-23); Amharic word list `docs/17` (owner review pending); staff contract `GET /api/v1/session`; permission and role catalogue; sample-data mode (`packages/mocks`, Mock Service Worker) with development sign-in; BFF proxy; SACCO components (MoneyInput, RateInput, EthDatePicker with 13-month grid, DataTable on TanStack Table 9, StatusBadge for every status in the requirements, alerts, page patterns); staff shell (sidebar with icon rail on tablets, top bar with branch, business date in both calendars, approvals count, language and calendar switches, phone menu); error, not-found and no-access pages in both languages; any 401 from the API sends the user to sign-in.
@@ -71,6 +71,33 @@ Team: **one full-stack developer working with Claude Code** (Q21). Durations are
   | A record already has a pending change | e2e "a branch with a pending change cannot be edited again", "deactivating a branch waits for approval", "changing the holiday shift rule creates a pending change and locks the form"; `handlers.test.ts` "an edit while a change is pending answers 409 MD_CHANGE_PENDING" |
   | The maker opens their own pending request | e2e "the maker sees their own request without decision buttons"; `handlers.test.ts` "the maker cannot approve their own change: 422 APR_SELF_APPROVAL" |
   | Someone else decides the request while it is open | e2e "a request decided elsewhere shows its final status instead of failing"; `handlers.test.ts` "a decided request answers 409 APR_ALREADY_DECIDED" |
+
+**Backend Phase 0 — foundations (2026-12-23)** — plan `docs/superpowers/plans/2026-12-23-phase-0-backend-foundations.md`, branch `feature/phase-0-backend-foundations`, merged to `main`:
+- Done: solution (`Sacco.slnx`) with Domain, Application, Infrastructure, Iam, Iam.Validation, Api, Worker and four test projects; central package management on the .NET 10 package line; banned APIs (parameterless rounding, `TransactionScope`, `DateTime.Now`); layer rules as tests. Money kernel (`MoneyRounding`, `DecimalMath.Power`, largest-remainder allocation). Ethiopian calendar and strict ISO dates. Tenant safety in three layers: the named EF filter, `TenantId` stamping that refuses cross-tenant changes, and `app.tenant_id` set per transaction (`set_config(…, true)`) under forced RLS. First migrations (`tenants`, `branches`, `idempotency_records`). `ITenantConnectionFactory` for raw SQL. API host: Serilog (JSON, correlation ID on every event), ProblemDetails with `code` and `traceId` for every error, tenant only from the token's `tenant_id` claim, staff/member/platform surfaces, one transaction per request, `/health/live` and `/health/ready`, one OpenAPI document per surface (generated at build, committed), strict JSON with money as strings, compression, rate limiting, ETags with 304 and If-Match (428/412), Idempotency-Key with stored and replayed answers. Worker host. CI backend job.
+- Checks: 71 tests (domain 9 incl. all 672 calendar cases, architecture 3, database 12, API 47), each new behaviour also shown to fail when its code is broken (mutations listed in the plan's ledger).
+- Still open: pushing to GitHub (needs the Claude GitHub App on the repositories); moving `ci/github-ci.yml` into `.github/workflows`; running the tests on PostgreSQL 18 (this environment has 16; CI uses 18); forwarded headers for the hosting company's proxy (before go-live).
+- Exit criteria and the tests that show them:
+
+  | Exit criterion | Shown by |
+  |---|---|
+  | `dotnet test` passes in CI | the CI backend job (`dotnet test --solution Sacco.slnx`) |
+  | Ethiopian ↔ Gregorian conversion passes the same table in C# and TypeScript | `matches_every_case_in_the_shared_fixture`, `pagume_has_six_days_only_in_leap_years` (C#); the calendar tests in Sacco-UI (TypeScript) |
+  | A tenant-owned entity is filtered by EF **and** blocked by RLS | `ef_filter_returns_only_the_current_tenants_branches`, `rls_blocks_another_tenants_rows_even_without_the_ef_filter`, `nothing_is_visible_without_a_tenant`, `nothing_is_visible_without_a_transaction` |
+  | Storybook shows MoneyInput, EthDatePicker and the theme | Sacco-UI (Module 0) |
+
+- Risks named in the plan and the tests that cover them:
+
+  | Risk | Covered by |
+  |---|---|
+  | A pooled connection carries one tenant's setting into another's request | `pool_reuse_never_leaks_the_previous_tenant` (one physical connection, no reset on return), `the_tenant_setting_ends_with_the_transaction` |
+  | A request without a tenant reaches tenant data | `tenant_endpoint_needs_a_principal_and_a_tenant` (401 AUTH_REQUIRED, 403 TENANT_REQUIRED), `tenant_never_comes_from_the_query_or_headers` |
+  | A new table without RLS | `every_tenant_table_has_forced_rls_and_the_isolation_policy` |
+  | The same Idempotency-Key with another body, or from another tenant | `the_same_key_with_another_body_is_refused` (422 IDEMPOTENCY_KEY_REUSED), `keys_are_per_tenant` |
+  | A refused request leaves changes behind, or a retry repeats the work | `a_refusal_keeps_its_answer_but_none_of_its_changes`, `a_replayed_key_returns_the_first_answer_and_creates_once`, `a_4xx_answer_is_stored_and_replayed` |
+  | Money read wrongly (number instead of string, split buffers, silent rounding) | `money_round_trips_as_a_string`, `reads_a_decimal_string_split_across_segments`, `refuses_anything_but_a_plain_decimal_string` |
+  | An endpoint without a surface leaks into a contract | `each_document_holds_only_its_surface` |
+  | Two staff edit the same record | `update_needs_a_matching_if_match` |
+  | A crash leaks internals to the client | `unexpected_error_is_a_500_problem_without_internals_and_is_logged` |
 
 Deliverables:
 - Git repository with the backend structure in [04 Architecture §3](04-architecture.md#3-backend-structure-modular-monolith-with-clean-layers).
