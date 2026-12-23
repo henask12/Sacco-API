@@ -1,5 +1,6 @@
 using Sacco.Api.Endpoints;
 using Sacco.Api.Hosting;
+using Sacco.Api.Http;
 using Sacco.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -28,6 +29,8 @@ app.UseAuthentication();
 app.UseMiddleware<TenantResolutionMiddleware>();
 app.UseRateLimiter();
 app.UseAuthorization();
+app.UseIdempotencyBuffering();
+app.UseMiddleware<ConditionalGetMiddleware>();
 
 app.MapSaccoHealth();
 app.MapSaccoOpenApi();

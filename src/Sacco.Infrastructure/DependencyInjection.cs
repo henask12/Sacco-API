@@ -1,7 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Npgsql;
 using Sacco.Application.Common;
+using Sacco.Infrastructure.Idempotency;
 using Sacco.Infrastructure.Persistence;
 using Sacco.Infrastructure.Persistence.Interceptors;
 
@@ -10,7 +12,7 @@ namespace Sacco.Infrastructure;
 /// <summary>Registers persistence for the API and the worker.</summary>
 public static class DependencyInjection
 {
-    /// <summary>Data source (sacco_app), DbContext with the tenant interceptors, tenant context, unit of work and raw SQL connection factory.</summary>
+    /// <summary>Data source (sacco_app), DbContext with the tenant interceptors, tenant context, unit of work, raw SQL connection factory, idempotency store and clock.</summary>
     public static IServiceCollection AddSaccoPersistence(this IServiceCollection services, string appConnectionString)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(appConnectionString);
@@ -36,6 +38,8 @@ public static class DependencyInjection
             .AddInterceptors(sp.GetRequiredService<TenantStampingInterceptor>(), sp.GetRequiredService<TenantTransactionInterceptor>()));
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped<ITenantConnectionFactory, TenantConnectionFactory>();
+        services.AddScoped<IIdempotencyStore, IdempotencyStore>();
+        services.TryAddSingleton(TimeProvider.System);
         return services;
     }
 }

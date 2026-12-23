@@ -1,3 +1,4 @@
+using Sacco.Api.Http;
 using Sacco.Application.Common;
 
 namespace Sacco.Api.Endpoints;
@@ -48,6 +49,7 @@ public static class Surfaces
     {
         group.RequireAuthorization();
         group.AddEndpointFilter<RequireTenantFilter>();
+        group.AddEndpointFilter<IdempotencyFilter>(); // outside the transaction: answers are stored only after commit
         group.AddEndpointFilter<TransactionPerRequestFilter>();
         return group;
     }
