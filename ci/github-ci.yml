@@ -32,7 +32,10 @@ jobs:
           sudo apt-get install -y postgresql-common
           sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
           sudo apt-get install -y postgresql-${{ matrix.pg }}
-          sudo pg_ctlcluster ${{ matrix.pg }} main start
+          # The runner image ships PostgreSQL 16 with a cluster on 5432, which would push ours to 5433:
+          # drop every cluster and create ours on 5432.
+          pg_lsclusters -h | while read -r version name _; do sudo pg_dropcluster --stop "$version" "$name"; done
+          sudo pg_createcluster ${{ matrix.pg }} main --port 5432 --start
           sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'postgres';"
       - name: Set up roles, databases and run the RLS isolation test
         env:
@@ -47,8 +50,13 @@ jobs:
   backend:
     name: Backend (.NET)
     runs-on: ubuntu-24.04
-    # Enabled automatically once the .NET solution exists (Phase 0, backend part).
-    if: ${{ hashFiles('Sacco.slnx', 'Sacco.sln') != '' }}
+    env:
+      # CI-only passwords for a database that lives for this job only; real passwords never appear in the repository.
+      SACCO_OWNER_PASSWORD: ci-owner-password
+      SACCO_APP_PASSWORD: ci-app-password
+      SACCO_SYSTEM_PASSWORD: ci-system-password
+      SACCO_TEST_OWNER: Host=localhost;Port=5432;Database=sacco_test;Username=sacco_owner;Password=ci-owner-password
+      SACCO_TEST_APP: Host=localhost;Port=5432;Database=sacco_test;Username=sacco_app;Password=ci-app-password
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -60,17 +68,54 @@ jobs:
           sudo apt-get install -y postgresql-common
           sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
           sudo apt-get install -y postgresql-18
-          sudo pg_ctlcluster 18 main start
+          # Same as the database job: only our cluster, on 5432.
+          pg_lsclusters -h | while read -r version name _; do sudo pg_dropcluster --stop "$version" "$name"; done
+          sudo pg_createcluster 18 main --port 5432 --start
           sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'postgres';"
-      - name: Database setup
+      - name: Database setup (roles, sacco_dev, sacco_test, RLS isolation test)
         env:
           PGHOST: localhost
           PGUSER: postgres
           PGPASSWORD: postgres
-          SACCO_OWNER_PASSWORD: ci-owner-password
-          SACCO_APP_PASSWORD: ci-app-password
-          SACCO_SYSTEM_PASSWORD: ci-system-password
         run: scripts/setup-db.sh
-      - run: dotnet restore
-      - run: dotnet build --no-restore -warnaserror
-      - run: dotnet test --no-build
+      - run: dotnet tool restore
+      - run: dotnet restore Sacco.slnx
+      - name: Build (warnings are errors; also regenerates the OpenAPI documents)
+        run: dotnet build Sacco.slnx --no-restore -warnaserror
+      - name: Test (domain, architecture, database with RLS, API host)
+        run: dotnet test --solution Sacco.slnx --no-build
+      - name: OpenAPI documents are committed and current
+        run: git diff --exit-code -- src/Sacco.Api/openapi
+      - name: Find the OpenAPI documents on the base branch
+        if: github.event_name == 'pull_request'
+        id: base-docs
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch --depth=1 origin "$BASE_REF"
+          for doc in staff-v1 member-v1 platform-v1; do
+            if git cat-file -e "origin/$BASE_REF:src/Sacco.Api/openapi/$doc.json" 2>/dev/null; then
+              echo "${doc//-/_}=true" >> "$GITHUB_OUTPUT"
+            fi
+          done
+      - name: No breaking change to the staff API
+        if: steps.base-docs.outputs.staff_v1 == 'true'
+        uses: oasdiff/oasdiff-action/breaking@v0.0.47
+        with:
+          base: origin/${{ github.base_ref }}:src/Sacco.Api/openapi/staff-v1.json
+          revision: HEAD:src/Sacco.Api/openapi/staff-v1.json
+          fail-on: ERR
+      - name: No breaking change to the member API
+        if: steps.base-docs.outputs.member_v1 == 'true'
+        uses: oasdiff/oasdiff-action/breaking@v0.0.47
+        with:
+          base: origin/${{ github.base_ref }}:src/Sacco.Api/openapi/member-v1.json
+          revision: HEAD:src/Sacco.Api/openapi/member-v1.json
+          fail-on: ERR
+      - name: No breaking change to the platform API
+        if: steps.base-docs.outputs.platform_v1 == 'true'
+        uses: oasdiff/oasdiff-action/breaking@v0.0.47
+        with:
+          base: origin/${{ github.base_ref }}:src/Sacco.Api/openapi/platform-v1.json
+          revision: HEAD:src/Sacco.Api/openapi/platform-v1.json
+          fail-on: ERR

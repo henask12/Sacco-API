@@ -1,0 +1,9 @@
+# Line endings follow .editorconfig: LF everywhere except PowerShell scripts. Keeps the generated OpenAPI documents
+# byte-identical on Windows and on the Linux CI runner, so the "documents are current" check is reliable.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.psm1 text eol=crlf
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary

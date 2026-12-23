@@ -1,0 +1,10 @@
+M:System.Math.Round(System.Decimal);Use MoneyRounding.Round with the tenant's RoundingMode (docs/03 §1)
+M:System.Math.Round(System.Decimal,System.Int32);Use MoneyRounding.Round with the tenant's RoundingMode (docs/03 §1)
+M:System.Math.Round(System.Double);No floating point for money or rates; use MoneyRounding on decimal
+M:System.Math.Round(System.Double,System.Int32);No floating point for money or rates; use MoneyRounding on decimal
+M:System.Decimal.Round(System.Decimal);Use MoneyRounding.Round with the tenant's RoundingMode (docs/03 §1)
+M:System.Decimal.Round(System.Decimal,System.Int32);Use MoneyRounding.Round with the tenant's RoundingMode (docs/03 §1)
+T:System.Transactions.TransactionScope;Banned: Npgsql may skip the connection reset; use IUnitOfWork (docs/04 §4.1)
+P:System.DateTime.Now;Use TimeProvider and the tenant business date
+P:System.DateTime.Today;Use TimeProvider and the tenant business date
+P:System.DateTimeOffset.Now;Use TimeProvider
