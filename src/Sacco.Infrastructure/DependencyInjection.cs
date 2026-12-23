@@ -10,7 +10,7 @@ namespace Sacco.Infrastructure;
 /// <summary>Registers persistence for the API and the worker.</summary>
 public static class DependencyInjection
 {
-    /// <summary>Data source (sacco_app), DbContext with the tenant interceptors, tenant context and unit of work.</summary>
+    /// <summary>Data source (sacco_app), DbContext with the tenant interceptors, tenant context, unit of work and raw SQL connection factory.</summary>
     public static IServiceCollection AddSaccoPersistence(this IServiceCollection services, string appConnectionString)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(appConnectionString);
@@ -23,6 +23,7 @@ public static class DependencyInjection
             .UseSacco(sp.GetRequiredService<NpgsqlDataSource>())
             .AddInterceptors(sp.GetRequiredService<TenantStampingInterceptor>(), sp.GetRequiredService<TenantTransactionInterceptor>()));
         services.AddScoped<IUnitOfWork, UnitOfWork>();
+        services.AddScoped<ITenantConnectionFactory, TenantConnectionFactory>();
         return services;
     }
 }
