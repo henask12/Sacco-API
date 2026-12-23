@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="TngTech.ArchUnitNET.xUnitV3" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Sacco.Domain\Sacco.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Sacco.Application\Sacco.Application.csproj" />
+    <ProjectReference Include="..\..\src\Sacco.Infrastructure\Sacco.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Sacco.Iam.Validation\Sacco.Iam.Validation.csproj" />
+    <ProjectReference Include="..\..\src\Sacco.Api\Sacco.Api.csproj" />
+  </ItemGroup>
+</Project>

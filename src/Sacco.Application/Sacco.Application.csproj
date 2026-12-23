@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Sacco.Domain\Sacco.Domain.csproj" />
+  </ItemGroup>
+</Project>

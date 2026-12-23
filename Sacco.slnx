@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Sacco.Api/Sacco.Api.csproj" />
+    <Project Path="src/Sacco.Application/Sacco.Application.csproj" />
+    <Project Path="src/Sacco.Domain/Sacco.Domain.csproj" />
+    <Project Path="src/Sacco.Iam.Validation/Sacco.Iam.Validation.csproj" />
+    <Project Path="src/Sacco.Iam/Sacco.Iam.csproj" />
+    <Project Path="src/Sacco.Infrastructure/Sacco.Infrastructure.csproj" />
+    <Project Path="src/Sacco.Worker/Sacco.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Sacco.Architecture.Tests/Sacco.Architecture.Tests.csproj" />
+  </Folder>
+</Solution>
