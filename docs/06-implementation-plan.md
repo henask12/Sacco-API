@@ -43,6 +43,21 @@ Team: **one full-stack developer working with Claude Code** (Q21). Durations are
 - Done and verified: repository settings (`global.json`, `Directory.Build.props`, `.editorconfig`), PostgreSQL setup scripts with RLS and append-only helpers (isolation test passes, and fails when RLS is removed), Ethiopian calendar fixture (672 cases), frontend monorepo (staff + portal apps, Tailwind v4 theme, Ethiopic fonts, `en`/`am`), money and calendar libraries (702 tests), SACCO components, Storybook, Playwright smoke tests (7 passing), CI workflow.
 - Waiting: the .NET solution, which needs the build environment to reach the .NET SDK and NuGet; shadcn components (needs `ui.shadcn.com`).
 
+**Frontend Module 0 — design system and staff shell (2026-12-22)** — plan `docs/superpowers/plans/2026-12-22-module-0-design-system-and-shell.md`:
+- Done: Subframe project "SACCO Core" (theme = our tokens, design rules, component sheet, shell, page patterns; taken as approved when the owner said "continue the next phase" on 2026-12-22 — to be confirmed); Amharic word list `docs/17` (190 entries, owner review pending); staff contract `GET /api/v1/session`; permission and role catalogue; sample-data mode (`packages/mocks`, Mock Service Worker) with development sign-in; BFF proxy; SACCO components (MoneyInput, RateInput, EthDatePicker with 13-month grid, DataTable on TanStack Table 9, StatusBadge for every status in the requirements, alerts, page patterns); staff shell (sidebar with icon rail on tablets, top bar with branch, business date in both calendars, approvals count, language and calendar switches, phone menu); error, not-found and no-access pages in both languages; any 401 from the API sends the user to sign-in.
+- Checks: 807 unit tests, 37 Playwright tests (incl. axe accessibility in English and Amharic, top bar at six laptop widths), production bundle proven free of sample data (`scripts/check-no-sample-data.mjs`, in CI).
+- Still open: shadcn primitives via the official CLI (Task 7, needs `ui.shadcn.com`); components are built on Base UI meanwhile. Owner's review of the Amharic wording.
+- Risks named in the plan and the tests that cover them:
+
+  | Risk | Covered by |
+  |---|---|
+  | Long Amharic labels overflow | `shell.test.tsx` "truncates a long Amharic label and keeps the full text available"; e2e "Amharic shell has no horizontal overflow at 360px" |
+  | Pagume and leap-year dates | `shell.test.tsx` "shows Pagume 6, 2015 for 2023-09-11"; `month-grid.test.ts` "has 6 days of Pagume in a leap year"; `eth-date-picker.test.tsx` "offers Pagume 6 in 2015 but not in 2016" |
+  | Expired session on any page or call | e2e "an expired session returns to the sign-in page, not an error page"; `session-expiry.test.ts` (server and browser clients call onExpired on any 401); `mocks.test.ts` "an expired session answers 401 AUTH_SESSION_EXPIRED on every route" |
+  | Suspended SACCO or non-staff account (403) | e2e "a suspended SACCO shows a no-access page with a way to sign out, not an error page" |
+  | User with no module permissions | e2e "a user with no module permissions sees the explanation on the page at 390/800/1280px" |
+  | Sample data in a production build | `api-mode.test.ts` "refuses sample-data mode in production"; `check-no-sample-data.mjs` (CI); e2e smoke "the development sign-in does not exist outside sample-data mode"; checked by hand: a production server built in sample-data mode exits with code 1 (no automated test) |
+
 Deliverables:
 - Git repository with the backend structure in [04 Architecture §3](04-architecture.md#3-backend-structure-modular-monolith-with-clean-layers).
 - .NET solution (Api, Worker, Iam, Iam.Validation, Application, Domain, Infrastructure, test projects), central package management (`Directory.Packages.props`), `global.json`, nullable enabled, warnings as errors, analyzers, `.editorconfig`.

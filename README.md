@@ -28,6 +28,7 @@ A multi-tenant core system for Savings and Credit Cooperatives in Ethiopia: memb
 | 14 | [Frontend](docs/14-frontend.md) | Next.js apps, Tailwind + shadcn design system, monorepo layout, shared components, schema-driven forms |
 | 15 | [IAM](docs/15-iam.md) | Our own identity and access management: standards compliance matrix, OAuth/OIDC flows, tokens, MFA and passkeys, roles and SoD, testing and conformance |
 | 16 | [Developer Setup](docs/16-developer-setup.md) | Install, database setup, frontend commands, CI — no Docker |
+| 17 | [Amharic Terminology](docs/17-amharic-terminology.md) | Approved English ↔ Amharic wording for every screen: roles, statuses, actions, SACCO terms |
 
 ## Claude setup
 

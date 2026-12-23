@@ -1,6 +1,6 @@
 # 10 — Glossary
 
-Amharic terms are given as commonly used; confirm preferred wording with local staff before using them in the UI.
+Amharic terms are given as commonly used. The wording used on screens is decided in [17 Amharic Terminology](17-amharic-terminology.md), which the owner reviews.
 
 | Term | Meaning |
 |---|---|
