@@ -38,6 +38,7 @@ public static class Surfaces
         foreach (var module in app.Services.GetServices<IEndpointModule>())
         {
             module.Map(staff, member, platform);
+            module.MapUngrouped(app);
         }
 
         return app;

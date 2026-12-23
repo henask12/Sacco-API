@@ -18,5 +18,18 @@ public sealed class TestEndpoints : IEndpointModule
         staff.MapGet("/test/rule", string () => throw new BusinessRuleException("TEST_RULE", "A test rule was broken"));
         staff.MapGet("/test/validate", string () => throw new RequestValidationException(new Dictionary<string, string[]> { ["name"] = ["Required"] }));
         staff.MapGet("/test/branches", async (SaccoDbContext db, CancellationToken ct) => await db.Branches.Select(b => b.Code).ToListAsync(ct));
+        staff.MapGet("/test/page", () => new Page(["a", "b"], 2));
+        staff.MapPost("/test/echo-money", (MoneyBody body) => body);
+        staff.MapGet("/test/big", () => Enumerable.Range(0, 100).Select(i => $"branch-name-number-{i:D4}").ToList());
+        member.MapGet("/test/profile", () => "me");
+        platform.MapGet("/test/tenants", () => "tenants");
     }
+
+    public void MapUngrouped(IEndpointRouteBuilder root) => root.MapGet("/api/v1/test/ungrouped", () => "ungrouped");
 }
+
+/// <summary>A paged list, to check integers stay integers in the contract.</summary>
+public sealed record Page(IReadOnlyList<string> Items, int TotalCount);
+
+/// <summary>A money amount, to check it travels as a string.</summary>
+public sealed record MoneyBody(decimal Amount);

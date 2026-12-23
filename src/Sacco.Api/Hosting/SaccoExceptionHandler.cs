@@ -1,5 +1,7 @@
+using System.Text.Json;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Sacco.Api.Json;
 using Sacco.Application.Common.Errors;
 
 namespace Sacco.Api.Hosting;
@@ -28,6 +30,15 @@ public sealed partial class SaccoExceptionHandler(IProblemDetailsService problem
                 problem = Fill(new ProblemDetails(), known.Code, known.Title, known.Status);
                 LogKnown(logger, known.Code, known.Status);
                 break;
+            case BadHttpRequestException { InnerException: JsonException json } unreadable:
+                // A body that is not valid JSON for its type: a field error, so clients can show it next to the field.
+                problem = new HttpValidationProblemDetails(new Dictionary<string, string[]>(StringComparer.Ordinal)
+                {
+                    [FieldOf(json.Path)] = [FindInChain<DecimalFormatException>(json) is not null ? DecimalStringConverter.FormatMessage : "The value is not valid"],
+                });
+                Fill(problem, "VALIDATION_FAILED", "The request is not valid", StatusCodes.Status400BadRequest);
+                LogKnown(logger, "VALIDATION_FAILED", unreadable.StatusCode);
+                break;
             case BadHttpRequestException bad:
                 problem = Fill(new ProblemDetails(), ProblemDetailsSetup.DefaultCode(bad.StatusCode), "The request could not be read", bad.StatusCode);
                 LogKnown(logger, (string)problem.Extensions["code"]!, bad.StatusCode);
@@ -46,6 +57,24 @@ public sealed partial class SaccoExceptionHandler(IProblemDetailsService problem
         httpContext.Response.StatusCode = problem.Status!.Value;
         await problemDetails.TryWriteAsync(new ProblemDetailsContext { HttpContext = httpContext, ProblemDetails = problem }).ConfigureAwait(false);
         return true;
+    }
+
+    // "$.lines[0].amount" → "lines[0].amount"; the whole body (or no path) → "body".
+    private static string FieldOf(string? path) =>
+        path is { Length: > 2 } && path.StartsWith("$.", StringComparison.Ordinal) ? path[2..] : "body";
+
+    private static T? FindInChain<T>(Exception? exception)
+        where T : Exception
+    {
+        for (; exception is not null; exception = exception.InnerException)
+        {
+            if (exception is T match)
+            {
+                return match;
+            }
+        }
+
+        return null;
     }
 
     private static ProblemDetails Fill(ProblemDetails problem, string code, string title, int status)

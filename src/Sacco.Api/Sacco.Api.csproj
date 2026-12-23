@@ -1,8 +1,22 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <!-- OpenAPI documents are generated at build (one per surface) and committed: src/Sacco.Api/openapi/. -->
+    <OpenApiDocumentsDirectory>$(MSBuildProjectDirectory)/openapi</OpenApiDocumentsDirectory>
+  </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.Extensions.ApiDescription.Server" PrivateAssets="all" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" />
     <PackageReference Include="Serilog.AspNetCore" />
     <PackageReference Include="Serilog.Formatting.Compact" />
   </ItemGroup>
+  <!-- The generator names files <assembly>_<document>.json; the contract files are <document>.json (docs/13 §2). -->
+  <Target Name="NameOpenApiDocuments" AfterTargets="GenerateOpenApiDocuments">
+    <ItemGroup>
+      <_SaccoOpenApiDocument Include="$(OpenApiDocumentsDirectory)/$(AssemblyName)_*.json" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_SaccoOpenApiDocument)" DestinationFiles="@(_SaccoOpenApiDocument->'$(OpenApiDocumentsDirectory)/$([System.String]::Copy('%(Filename)').Replace('$(AssemblyName)_', ''))%(Extension)')" />
+    <Delete Files="@(_SaccoOpenApiDocument)" />
+  </Target>
   <ItemGroup>
     <ProjectReference Include="..\Sacco.Application\Sacco.Application.csproj" />
     <ProjectReference Include="..\Sacco.Infrastructure\Sacco.Infrastructure.csproj" />
