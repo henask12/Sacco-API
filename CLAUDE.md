@@ -6,6 +6,17 @@ Instructions for Claude (Claude Code) working in this repository. Read this firs
 
 A **multi-tenant core system for Savings and Credit Cooperatives (SACCOs) in Ethiopia**. Each SACCO is a tenant with fully isolated data. Members hold shares, **blocked (compulsory) savings**, **voluntary savings** and other saving kinds, and take loans backed by **guarantors** and collateral. Every product and rule is **configurable**: new products — and new *kinds* of product (Iqub, group loans, balloon, seasonal, interest-free, …) — are built from a **parts catalog** without code changes. Members see their own history in a **member portal**; the API is designed so a **mobile app** can be added later without backend changes.
 
+## Repositories
+
+| Repository | Holds |
+|---|---|
+| **Sacco-API** (this one) | .NET backend, PostgreSQL scripts, the product documentation (`docs/`, the source of truth for both repositories), shared test fixtures, backend skills |
+| **[Sacco-UI](https://github.com/henask12/Sacco-UI)** | Next.js staff app and member portal, shared UI packages, frontend docs (`docs/14`, `docs/17`, frontend plans and specs), and the API contract the UI is built against (`packages/api-client/specs/*.json`) — the backend must implement that contract |
+
+Branching in both: `main` is always releasable. Every feature gets its own branch, `feature/<short-name>`, from `main`; it is merged back with `git merge --no-ff` after its tests and review pass, then the branch is deleted. No direct commits to `main` except merges.
+
+The shared Ethiopian-calendar fixture `tests/fixtures/ethiopian-calendar.json` exists in both repositories; change both together.
+
 ## Source of truth
 
 Read the relevant doc before changing behaviour. If code and docs disagree, stop and ask; do not silently pick one.
@@ -24,7 +35,7 @@ Read the relevant doc before changing behaviour. If code and docs disagree, stop
 | `docs/11-product-engine.md` | Parts, slots, templates, conditions, simulator, adding a part |
 | `docs/12-member-portal.md` | Portal scope, login, privacy rules |
 | `docs/13-api-design.md` | API surfaces, auth, versioning, mobile-readiness checklist |
-| `docs/14-frontend.md` | Next.js apps, Tailwind + shadcn design system, shared components |
+| [`docs/14-frontend.md`](https://github.com/henask12/Sacco-UI/blob/main/docs/14-frontend.md) (Sacco-UI) | Next.js apps, Tailwind + shadcn design system, shared components |
 | `docs/15-iam.md` | Our own IAM: standards matrix, flows, tokens, authentication, access control, testing |
 | `docs/16-developer-setup.md` | Local setup, database scripts, commands, CI |
 
@@ -32,7 +43,7 @@ Read the relevant doc before changing behaviour. If code and docs disagree, stop
 
 - **Backend:** ASP.NET Core Web API, .NET 10 LTS, C#, EF Core + Npgsql, **our own IAM** (`Sacco.Iam`: OAuth 2.0 / OIDC authorization server, FAPI 2.0 profile — no OpenIddict, Duende, Keycloak or ASP.NET Core Identity), Hangfire, FluentValidation, Serilog, QuestPDF, ClosedXML.
 - **Database:** PostgreSQL 18 (pinned in every environment; CI also tests 19).
-- **Frontend:** pnpm + Turborepo monorepo in `web/`: Next.js (App Router) apps `apps/staff` and `apps/portal`; Tailwind CSS v4 + shadcn/ui (Base UI primitives) in `packages/ui`; TanStack Query and Table; React Hook Form + Zod; next-intl (`en`, `am`). Vite for tooling only (Vitest, Storybook).
+- **Frontend (in [Sacco-UI](https://github.com/henask12/Sacco-UI)):** pnpm + Turborepo monorepo: Next.js (App Router) apps `apps/staff` and `apps/portal`; Tailwind CSS v4 + shadcn/ui (Base UI primitives) in `packages/ui`; TanStack Query and Table; React Hook Form + Zod; next-intl (`en`, `am`). Vite for tooling only (Vitest, Storybook).
 - **No Docker.** Never add Dockerfiles, docker-compose, devcontainers or Testcontainers.
 - **Hosting:** Ethiopian hosting company; must run on both Windows Server (IIS) and Linux (systemd + Nginx) — no OS-specific code.
 - **No SMS in Release 1.** Keep the `ISmsSender` interface and the outbox; do not add an SMS provider. Notifications go to the portal inbox and printable letters.
@@ -53,7 +64,7 @@ Read the relevant doc before changing behaviour. If code and docs disagree, stop
 11. **Dates.** Store Gregorian `DateOnly` / UTC `DateTimeOffset`. Ethiopian calendar is display/input and schedule computation only. Use the tenant's business date for postings, not `DateTime.Now`.
 12. **Rounding.** Only through the `MoneyRounding` service, at the points defined in `docs/03-business-rules.md §1`, with the tenant's rounding mode and an explicit `MidpointRounding`. Never `Math.Round` without a mode, never round money in SQL. Splits use the largest remainder method.
 13. **Layers.** `Api → Application → Domain`; Infrastructure implements Application interfaces. Domain has no EF Core, ASP.NET or I/O references.
-14. **Contracts.** No breaking changes inside `/api/v1`; CI's OpenAPI check must pass. Regenerate `packages/api-client` after API changes.
+14. **Contracts.** No breaking changes inside `/api/v1`; CI's OpenAPI check must pass. The contract the UI is built against lives in Sacco-UI (`packages/api-client/specs/*.json`): the API must match it, and any contract change is made in both repositories (copy the spec to Sacco-UI and regenerate its client).
 15. **IAM: own protocol, never own crypto.** All identity work follows `docs/15-iam.md` (RFC 9700, FAPI 2.0). Use only the allowed crypto libraries listed there; never write hashing, encryption, signing or random generation yourself. Every IAM change needs its RFC test vectors and attack tests, and must keep the OpenID conformance run green.
 
 ## Skills
@@ -70,7 +81,7 @@ Project skills live in `.claude/skills/` (shipped in `claude-skills/` — see RE
 | `api-design` | Any new or changed endpoint (surfaces, member scope, mobile readiness) |
 | `iam` | Anything touching login, tokens, sessions, MFA, passkeys, roles, permissions, SoD or the authorization server |
 | `dotnet-backend` | Any C# / API / EF Core / test work |
-| `nextjs-frontend` | Any UI work in `web/` (staff app, portal, shared packages) |
+| `nextjs-frontend` | Any UI work — the skill lives in [Sacco-UI](https://github.com/henask12/Sacco-UI) |
 | `batch-jobs` | Interest, penalties, delinquency, dormancy, period close, any scheduled job |
 
 External skills for UI work (install once — see README):
@@ -95,18 +106,9 @@ dotnet run --project src/Sacco.Api
 dotnet ef migrations add <Name> -p src/Sacco.Infrastructure -s src/Sacco.Api
 dotnet ef database update -p src/Sacco.Infrastructure -s src/Sacco.Api
 
-# frontend (from web/)
-pnpm install
-pnpm dev --filter staff        # staff back office
-pnpm dev --filter portal       # member portal
-pnpm lint
-pnpm test                      # Vitest
-pnpm build
-pnpm storybook                 # component workshop (Vite)
-pnpm generate:api              # regenerate OpenAPI clients after API changes
-pnpm e2e                       # Playwright smoke tests (after pnpm build)
-pnpm dlx shadcn@latest add <component>   # run inside packages/ui
 ```
+
+Frontend commands are in the Sacco-UI README (https://github.com/henask12/Sacco-UI#readme).
 
 Local PostgreSQL is installed natively. Databases: `sacco_dev`, `sacco_test`. Roles: `sacco_owner` (migrations), `sacco_app` (application, subject to RLS). Set up with `scripts/setup-db.ps1` (Windows) or `scripts/setup-db.sh`; every tenant table's migration calls `sacco.enable_tenant_rls(...)`, journals/audit call `sacco.make_append_only(...)`.
 

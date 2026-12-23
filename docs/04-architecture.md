@@ -1,7 +1,7 @@
 # 04 — Architecture
 
 **Status:** Draft v0.1 (2026-11-29)
-**Decisions:** [08 Decisions](08-decisions.md) · **Data:** [05 Data Model](05-data-model.md) · **Products:** [11 Product Engine](11-product-engine.md) · **Portal:** [12 Member Portal](12-member-portal.md) · **API:** [13 API Design](13-api-design.md) · **Frontend:** [14 Frontend](14-frontend.md) · **IAM:** [15 IAM](15-iam.md)
+**Decisions:** [08 Decisions](08-decisions.md) · **Data:** [05 Data Model](05-data-model.md) · **Products:** [11 Product Engine](11-product-engine.md) · **Portal:** [12 Member Portal](12-member-portal.md) · **API:** [13 API Design](13-api-design.md) · **Frontend:** [14 Frontend](https://github.com/henask12/Sacco-UI/blob/main/docs/14-frontend.md) · **IAM:** [15 IAM](15-iam.md)
 
 ---
 
@@ -78,7 +78,7 @@ Sacco.sln
 │  ├─ Sacco.Application.Tests/   Use-case tests with test database
 │  ├─ Sacco.Api.Tests/           Endpoint tests incl. tenant isolation suite
 │  └─ Sacco.Architecture.Tests/  Layer dependency rules (NetArchTest or ArchUnitNET)
-└─ web/                          Next.js app
+(Next.js apps: separate repository Sacco-UI)
 ```
 
 **Dependency rule:** `Api → Application → Domain`; `Infrastructure → Application, Domain`. Domain references nothing else. Architecture tests enforce this.
@@ -190,10 +190,10 @@ Full rules, including mobile readiness, are in [13 API Design](13-api-design.md)
 
 ## 9. Frontend structure
 
-Full design in [14 Frontend](14-frontend.md).
+Full design in [14 Frontend](https://github.com/henask12/Sacco-UI/blob/main/docs/14-frontend.md).
 
 ```
-web/
+Sacco-UI/   (separate repository)
 ├─ apps/staff/        Next.js back office (module pages + BFF route handlers)
 ├─ apps/portal/       Next.js member portal (mobile-first, PWA, Member API only)
 ├─ packages/ui/       shadcn/ui components + SACCO composites (MoneyInput, EthDatePicker, SchemaForm, …)

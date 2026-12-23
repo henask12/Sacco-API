@@ -1,7 +1,7 @@
 # 12 — Member Portal
 
 **Status:** Draft v0.1 (2026-11-29)
-**Related:** [01 Requirements §3.15](01-requirements.md#315-member-portal-por) · [13 API Design](13-api-design.md) · [14 Frontend](14-frontend.md)
+**Related:** [01 Requirements §3.15](01-requirements.md#315-member-portal-por) · [13 API Design](13-api-design.md) · [14 Frontend](https://github.com/henask12/Sacco-UI/blob/main/docs/14-frontend.md)
 
 ---
 

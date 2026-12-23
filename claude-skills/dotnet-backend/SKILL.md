@@ -77,4 +77,4 @@ Organise by module folder inside each project (`Savings/`, `Loans/`, …), and b
 
 ## Before you finish
 
-`dotnet build -warnaserror` and `dotnet test` green; migration script reviewed; OpenAPI updated, breaking-change check green and the web clients regenerated (`pnpm generate:api` in `web/`); docs updated if behaviour changed.
+`dotnet build -warnaserror` and `dotnet test` green; migration script reviewed; OpenAPI updated, breaking-change check green and the contract copied to Sacco-UI and its clients regenerated (`pnpm generate:api` there); docs updated if behaviour changed.

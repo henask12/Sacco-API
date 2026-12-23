@@ -6,7 +6,9 @@ A multi-tenant core system for Savings and Credit Cooperatives in Ethiopia: memb
 
 **Stack:** ASP.NET Core Web API (.NET 10 LTS) · PostgreSQL · **our own IAM** (OAuth 2.0 / OpenID Connect, FAPI 2.0 profile) · Next.js apps (staff + portal) with Tailwind CSS v4 and shadcn/ui · Vite tooling (Vitest, Storybook) · `decimal` money · shared-database multi-tenancy with row-level security · no Docker.
 
-**Status:** Phase 0 (Foundations) in progress — database security scripts, frontend workspace and CI are in place; the .NET backend is waiting for build-environment access. See [Developer Setup](docs/16-developer-setup.md).
+**Status:** Phase 0 (Foundations) in progress — database security scripts and CI are in place; the .NET backend is next. The frontend (staff app Modules 0 and 1a, working on sample data) lives in **[Sacco-UI](https://github.com/henask12/Sacco-UI)**. See [Developer Setup](docs/16-developer-setup.md).
+
+**Repositories:** this one (backend, database, product docs) and [Sacco-UI](https://github.com/henask12/Sacco-UI) (Next.js apps). Branching: `main` plus one `feature/<name>` branch per feature, merged back with `--no-ff` after review.
 
 ## Documents
 
@@ -25,10 +27,10 @@ A multi-tenant core system for Savings and Credit Cooperatives in Ethiopia: memb
 | 11 | [Product Engine](docs/11-product-engine.md) | Parts catalog, templates, conditions, simulator, how to add a part — new products without code |
 | 12 | [Member Portal](docs/12-member-portal.md) | What members see, login, privacy rules, acceptance criteria |
 | 13 | [API Design](docs/13-api-design.md) | API surfaces, OIDC auth, versioning, paging, errors, reliability, mobile-readiness checklist |
-| 14 | [Frontend](docs/14-frontend.md) | Next.js apps, Tailwind + shadcn design system, monorepo layout, shared components, schema-driven forms |
+| 14 | [Frontend](https://github.com/henask12/Sacco-UI/blob/main/docs/14-frontend.md) | Next.js apps, Tailwind + shadcn design system, monorepo layout, shared components, schema-driven forms |
 | 15 | [IAM](docs/15-iam.md) | Our own identity and access management: standards compliance matrix, OAuth/OIDC flows, tokens, MFA and passkeys, roles and SoD, testing and conformance |
 | 16 | [Developer Setup](docs/16-developer-setup.md) | Install, database setup, frontend commands, CI — no Docker |
-| 17 | [Amharic Terminology](docs/17-amharic-terminology.md) | Approved English ↔ Amharic wording for every screen: roles, statuses, actions, SACCO terms |
+| 17 | [Amharic Terminology](https://github.com/henask12/Sacco-UI/blob/main/docs/17-amharic-terminology.md) | Approved English ↔ Amharic wording for every screen: roles, statuses, actions, SACCO terms |
 
 ## Claude setup
 
@@ -45,7 +47,7 @@ A multi-tenant core system for Savings and Credit Cooperatives in Ethiopia: memb
 | [claude-skills/api-design](claude-skills/api-design/SKILL.md) | API surfaces, member scope, mobile readiness |
 | [claude-skills/iam](claude-skills/iam/SKILL.md) | Building and changing our own IAM safely and compliantly |
 | [claude-skills/dotnet-backend](claude-skills/dotnet-backend/SKILL.md) | .NET API, EF Core, migrations, tests without Docker |
-| [claude-skills/nextjs-frontend](claude-skills/nextjs-frontend/SKILL.md) | Next.js apps, Tailwind + shadcn, money and Ethiopian date components, schema forms, i18n |
+| [claude-skills/nextjs-frontend](https://github.com/henask12/Sacco-UI/blob/main/claude-skills/nextjs-frontend/SKILL.md) | Next.js apps, Tailwind + shadcn, money and Ethiopian date components, schema forms, i18n |
 | [claude-skills/batch-jobs](claude-skills/batch-jobs/SKILL.md) | Hangfire, per-tenant idempotent jobs, end-of-day order |
 
 ### One-time setup

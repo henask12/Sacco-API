@@ -14,9 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  TURBO_TELEMETRY_DISABLED: "1"
-  NEXT_TELEMETRY_DISABLED: "1"
-  STORYBOOK_DISABLE_TELEMETRY: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
 
 jobs:
   database:
@@ -45,36 +43,6 @@ jobs:
           SACCO_APP_PASSWORD: ci-app-password
           SACCO_SYSTEM_PASSWORD: ci-system-password
         run: scripts/setup-db.sh
-
-  web:
-    name: Frontend (lint, types, tests, builds, e2e)
-    runs-on: ubuntu-24.04
-    defaults:
-      run:
-        working-directory: web
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          package_json_file: web/package.json
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-          cache-dependency-path: web/pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile
-      - name: API clients are up to date with the committed OpenAPI specs
-        run: |
-          pnpm generate:api
-          git diff --exit-code -- packages/api-client/src/generated
-      - run: pnpm lint
-      - run: pnpm typecheck
-      - run: pnpm test
-      - run: pnpm build
-      - run: node scripts/check-no-sample-data.mjs apps/staff/.next
-      - run: pnpm --filter @sacco/ui build-storybook
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm e2e
 
   backend:
     name: Backend (.NET)
